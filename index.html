@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CityCare Clinic — Premium Healthcare Excellence</title>
+<meta name="description" content="CityCare Clinic — world-class medical care, expert specialists, 24/7 emergency services.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050D22;--bg2:#091228;--bg3:#0D1A36;
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.07);
+  --teal:#00D4FF;--teal2:#00AACF;
+  --purple:#9F67FF;--purple2:#7C3AED;
+  --green:#00E676;--gold:#FFD700;--red:#FF5252;
+  --t:#fff;--t2:rgba(255,255,255,0.72);--t3:rgba(255,255,255,0.42);
+  --border:rgba(255,255,255,0.08);--border2:rgba(0,212,255,0.3);
+  --grad:linear-gradient(135deg,#00D4FF,#9F67FF);
+  --shadow:0 8px 40px rgba(0,0,0,0.45);
+  --r:14px;--rl:22px;--rx:32px;
+  --ease:all 0.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1220px;margin:0 auto;padding:0 40px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:var(--ease);border:none;position:relative;overflow:hidden;letter-spacing:.2px}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);transition:left .5s ease}
+.btn:hover::after{left:100%}
+.btn-p{background:var(--grad);color:#050D22;box-shadow:0 10px 28px rgba(0,212,255,0.28)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,212,255,0.42)}
+.btn-o{background:transparent;color:var(--t);border:1.5px solid rgba(255,255,255,0.18);backdrop-filter:blur(10px)}
+.btn-o:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.btn i{transition:transform .3s}.btn:hover i{transform:translateX(4px)}
+.btn-lg{padding:18px 44px;font-size:17px}
+
+/* SECTION TYPOGRAPHY */
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.slabel::before{content:'';width:20px;height:2px;background:var(--teal);display:block}
+.stitle{font-family:'Sora',sans-serif;font-size:clamp(30px,3.8vw,50px);font-weight:800;line-height:1.13;margin-bottom:18px}
+.ssub{font-size:17px;color:var(--t2);line-height:1.75;max-width:580px}
+.section-hd{text-align:center;margin-bottom:68px}
+.section-hd .ssub{margin:0 auto}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;transition:opacity .8s,visibility .8s}
+#loader.out{opacity:0;visibility:hidden}
+.l-ring{width:66px;height:66px;border-radius:50%;border:3px solid transparent;border-top-color:var(--teal);border-right-color:var(--purple);animation:spin 1s linear infinite;margin-bottom:18px}
+.l-txt{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 1.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* EMERGENCY BAR */
+.ebar{background:linear-gradient(90deg,rgba(255,82,82,.12),rgba(255,82,82,.06),rgba(255,82,82,.12));border-bottom:1px solid rgba(255,82,82,.18);padding:7px 0;text-align:center;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);position:sticky;top:0;z-index:1001}
+.pdot{display:inline-block;width:7px;height:7px;background:#FF5252;border-radius:50%;margin-right:8px;vertical-align:middle;animation:live 1.5s ease-in-out infinite}
+.ebar a{color:#FF5252;font-weight:700;margin-left:8px}
+@keyframes live{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.7)}50%{box-shadow:0 0 0 8px rgba(255,82,82,0)}}
+
+/* NAVBAR */
+.nav{background:rgba(5,13,34,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--border);height:70px;display:flex;align-items:center;position:sticky;top:36px;z-index:1000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:0 auto;padding:0 40px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:21px;font-weight:800}
+.logo-ic{width:36px;height:36px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#050D22}
+.logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-link{font-size:14px;font-weight:600;color:var(--t2);transition:color .3s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav-link:hover,.nav-link.active{color:var(--t)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hburg span{display:block;width:22px;height:2px;background:var(--t);border-radius:2px;transition:var(--ease)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:80px 0 60px}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 75% 30%,rgba(0,212,255,.08) 0%,transparent 65%),radial-gradient(ellipse 60% 60% at 20% 75%,rgba(159,103,255,.07) 0%,transparent 60%),var(--bg)}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0,black,transparent)}
+.hblob{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none}
+.hb1{width:480px;height:480px;background:rgba(0,212,255,.11);top:-140px;right:8%;animation:blobD 13s ease-in-out infinite}
+.hb2{width:380px;height:380px;background:rgba(159,103,255,.09);bottom:-90px;left:4%;animation:blobD 16s ease-in-out infinite reverse}
+@keyframes blobD{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-18px) scale(1.04)}66%{transform:translate(-18px,26px) scale(.96)}}
+.hero-in{position:relative;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1220px;margin:0 auto;padding:0 40px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.22);border-radius:50px;padding:6px 15px;font-size:12px;font-weight:700;color:var(--teal);margin-bottom:22px;letter-spacing:.5px}
+.hero-badge i{font-size:10px;animation:live 1.5s ease-in-out infinite}
+.htitle{font-family:'Sora',sans-serif;font-size:clamp(40px,5vw,66px);font-weight:900;line-height:1.09;margin-bottom:22px}
+.htitle .t-line{display:block}
+.hsub{font-size:17px;color:var(--t2);line-height:1.72;max-width:490px;margin-bottom:38px}
+.hero-acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:50px}
+.hero-stats{display:flex;gap:38px}
+.hs-num{font-family:'Sora',sans-serif;font-size:30px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:3px}
+.hs-lbl{font-size:12px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.hero-vis{position:relative}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:36px;backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.055),rgba(159,103,255,.05));pointer-events:none}
+.doc-vis{width:100%;height:310px;background:linear-gradient(135deg,rgba(0,212,255,.16),rgba(159,103,255,.1));border-radius:var(--rl);display:flex;align-items:center;justify-content:center;font-size:90px;color:rgba(0,212,255,.5);margin-bottom:22px;position:relative;overflow:hidden}
+.doc-vis::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 38%,rgba(0,212,255,.22) 0%,transparent 60%)}
+.doc-vis i{position:relative;z-index:1}
+.doc-inf{display:flex;align-items:center;justify-content:space-between}
+.doc-name{font-weight:800;font-size:16px;margin-bottom:3px}
+.doc-spec{font-size:12px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.doc-rate{display:flex;align-items:center;gap:6px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.18);border-radius:50px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--gold)}
+.chip{position:absolute;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:11px 16px;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;backdrop-filter:blur(18px);box-shadow:var(--shadow);white-space:nowrap}
+.chip i{font-size:16px}
+.chip-a{top:-18px;left:-36px;color:var(--teal);border-color:rgba(0,212,255,.2);animation:cf 3s ease-in-out infinite}
+.chip-b{bottom:56px;right:-36px;color:var(--purple);border-color:rgba(159,103,255,.2);animation:cf 4.2s ease-in-out infinite 1.2s}
+.chip-c{bottom:-18px;left:18px;color:var(--green);border-color:rgba(0,230,118,.2);animation:cf 3.6s ease-in-out infinite .6s}
+@keyframes cf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* TRUST BAR */
+.tbar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 0;background:rgba(255,255,255,.012)}
+.tbar-in{display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap;max-width:1220px;margin:0 auto;padding:0 40px}
+.titem{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--t2)}
+.titem i{font-size:17px;color:var(--teal)}
+.tdiv{width:1px;height:28px;background:var(--border)}
+
+/* SERVICES */
+.svc-sec{padding:112px 0}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:38px 32px;cursor:pointer;transition:var(--ease);position:relative;overflow:hidden}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card:hover{background:var(--card2);border-color:rgba(0,212,255,.2);transform:translateY(-8px);box-shadow:0 22px 55px rgba(0,0,0,.32),0 0 35px rgba(0,212,255,.12)}
+.sic{width:58px;height:58px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:22px;transition:var(--ease)}
+.svc-card:hover .sic{transform:rotate(-6deg) scale(1.12)}
+.svc-card h3{font-size:19px;font-weight:800;margin-bottom:9px}
+.svc-card p{font-size:14px;color:var(--t2);line-height:1.68;margin-bottom:18px}
+.svc-list{display:flex;flex-direction:column;gap:7px}
+.svc-list li{font-size:13px;color:var(--t3);display:flex;align-items:center;gap:7px;transition:color .3s}
+.svc-list li::before{content:'';width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.svc-card:hover .svc-list li{color:var(--t2)}
+.sarr{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;margin-top:18px;transition:gap .3s}
+.svc-card:hover .sarr{gap:10px}
+
+/* STATS */
+.stats-band{padding:52px 0;background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(159,103,255,.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.st-item{text-align:center;padding:18px;border-right:1px solid var(--border)}
+.st-item:last-child{border-right:none}
+.st-num{font-family:'Sora',sans-serif;font-size:46px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:7px}
+.st-lbl{font-size:14px;color:var(--t2);font-weight:500}
+
+/* ABOUT */
+.about-sec{padding:112px 0;background:linear-gradient(180deg,transparent,rgba(159,103,255,.035),transparent)}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center}
+.ab-vis{position:relative}
+.ab-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,rgba(0,212,255,.14),rgba(159,103,255,.09));border-radius:var(--rx);display:flex;align-items:center;justify-content:center;font-size:74px;color:rgba(0,212,255,.55);border:1px solid var(--border);overflow:hidden;position:relative}
+.ab-img::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 42% 42%,rgba(0,212,255,.2) 0%,transparent 60%)}
+.ab-img i{position:relative;z-index:1}
+.ab-flt{position:absolute;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.ab-flt.fa{top:28px;right:-28px}
+.ab-flt.fb{bottom:36px;left:-28px}
+.ab-flt-n{font-family:'Sora',sans-serif;font-size:26px;font-weight:900;color:var(--teal);line-height:1}
+.ab-flt-l{font-size:11px;color:var(--t3);margin-top:3px}
+.ab-badge{position:absolute;top:-16px;left:28px;background:var(--grad);border-radius:var(--r);padding:9px 16px;font-size:12px;font-weight:800;color:#050D22}
+.ab-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px}
+.ab-feat{display:flex;align-items:flex-start;gap:11px;padding:15px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:var(--ease)}
+.ab-feat:hover{border-color:rgba(0,212,255,.22);background:var(--card2)}
+.af-ic{width:34px;height:34px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ab-feat h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.ab-feat p{font-size:12px;color:var(--t3);line-height:1.5}
+
+/* PROCESS */
+.proc-sec{padding:112px 0}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.proc-grid::after{content:'';position:absolute;top:50px;left:12%;width:76%;height:1.5px;background:linear-gradient(90deg,var(--teal),var(--purple));z-index:0;opacity:.25}
+.pstep{text-align:center;padding:0 20px;position:relative;z-index:1}
+.pnum-wrap{width:68px;height:68px;margin:0 auto 22px;background:var(--bg3);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:var(--ease)}
+.pstep:hover .pnum-wrap{border-color:var(--teal);box-shadow:0 0 0 8px rgba(0,212,255,.08)}
+.pnum-ic{width:50px;height:50px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:19px;font-weight:900;color:#050D22}
+.pstep-icon{font-size:19px;color:var(--teal);margin-bottom:14px}
+.pstep h4{font-size:16px;font-weight:800;margin-bottom:9px}
+.pstep p{font-size:13px;color:var(--t2);line-height:1.65}
+
+/* DOCTORS */
+.doc-sec{padding:112px 0}
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);overflow:hidden;transition:var(--ease);cursor:pointer}
+.dcard:hover{transform:translateY(-10px);border-color:rgba(0,212,255,.22);box-shadow:0 28px 55px rgba(0,0,0,.3),0 0 32px rgba(0,212,255,.1)}
+.dphoto{height:210px;position:relative;overflow:hidden}
+.dphoto-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:65px;transition:transform .5s ease}
+.dcard:hover .dphoto-img{transform:scale(1.05)}
+.dov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,13,34,.9),transparent)}
+.dspec{position:absolute;bottom:12px;left:12px;background:rgba(0,212,255,.88);color:#050D22;font-size:10px;font-weight:800;padding:4px 10px;border-radius:50px;letter-spacing:.8px;text-transform:uppercase}
+.dbody{padding:18px}
+.dname{font-size:16px;font-weight:800;margin-bottom:3px}
+.dexp{font-size:12px;color:var(--t3);margin-bottom:12px}
+.drats{display:flex;align-items:center;gap:5px}
+.stars{display:flex;gap:2px;font-size:11px;color:var(--gold)}
+.rcount{font-size:11px;color:var(--t3)}
+.dfoot{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border)}
+.dsocs{display:flex;gap:7px}
+.dsoc{width:30px;height:30px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--t2);transition:var(--ease);cursor:pointer}
+.dsoc:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.3);color:var(--teal)}
+.dbk{font-size:12px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:4px;transition:var(--ease)}
+.dbk:hover{gap:8px}
+
+/* WHY US */
+.why-sec{padding:112px 0;background:linear-gradient(180deg,transparent,rgba(0,212,255,.025),transparent)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:36px 30px;transition:var(--ease);position:relative;overflow:hidden}
+.wcard::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);transform:scaleY(0);transition:transform .4s ease;transform-origin:top}
+.wcard:hover::before{transform:scaleY(1)}
+.wcard:hover{border-color:rgba(0,212,255,.18);transform:translateY(-6px);box-shadow:var(--shadow)}
+.wic{width:52px;height:52px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+.wcard h4{font-size:18px;font-weight:800;margin-bottom:10px}
+.wcard p{font-size:14px;color:var(--t2);line-height:1.72}
+
+/* BLOG */
+.blog-sec{padding:112px 0}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);overflow:hidden;transition:var(--ease)}
+.bcard:hover{transform:translateY(-8px);border-color:rgba(0,212,255,.18);box-shadow:var(--shadow)}
+.bimg{height:170px;display:flex;align-items:center;justify-content:center;font-size:55px;position:relative}
+.btag{position:absolute;top:12px;left:12px;background:rgba(5,13,34,.8);border:1px solid var(--border);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 10px;border-radius:50px;backdrop-filter:blur(10px)}
+.bbody{padding:22px}
+.bmeta{display:flex;gap:14px;font-size:11px;color:var(--t3);margin-bottom:10px}
+.bmeta span{display:flex;align-items:center;gap:4px}
+.bbody h3{font-size:16px;font-weight:800;margin-bottom:8px;line-height:1.4}
+.bbody p{font-size:13px;color:var(--t2);line-height:1.68;margin-bottom:14px}
+.bread{font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;transition:gap .3s}
+.bcard:hover .bread{gap:10px}
+
+/* TESTIMONIALS */
+.test-sec{padding:112px 0;background:linear-gradient(180deg,transparent,rgba(159,103,255,.035),transparent)}
+.test-track{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:30px;transition:var(--ease)}
+.tcard:hover{border-color:rgba(159,103,255,.22);transform:translateY(-6px);box-shadow:0 18px 45px rgba(0,0,0,.28),0 0 30px rgba(159,103,255,.1)}
+.tq{font-size:38px;line-height:1;color:var(--purple);margin-bottom:14px;font-family:Georgia,serif}
+.ttxt{font-size:14px;color:var(--t2);line-height:1.78;margin-bottom:20px;font-style:italic}
+.tstars{display:flex;gap:3px;color:var(--gold);font-size:12px;margin-bottom:16px}
+.tauth{display:flex;align-items:center;gap:12px}
+.tav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#050D22;flex-shrink:0}
+.tname{font-size:14px;font-weight:800}
+.trole{font-size:11px;color:var(--t3)}
+.tcard.hidden{display:none}
+.tcontrols{display:flex;gap:10px;justify-content:center;margin-top:36px}
+.tcbtn{width:42px;height:42px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;color:var(--teal);cursor:pointer;font-size:15px;transition:var(--ease);display:flex;align-items:center;justify-content:center}
+.tcbtn:hover{background:rgba(0,212,255,.1);border-color:var(--border2)}
+
+/* INSURANCE */
+.ins-sec{padding:72px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ins-lbl{text-align:center;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:32px}
+.ins-logos{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.ilogo{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 24px;font-size:13px;font-weight:800;color:var(--t3);transition:var(--ease);letter-spacing:.8px;text-transform:uppercase}
+.ilogo:hover{border-color:rgba(0,212,255,.28);color:var(--t);background:var(--card2)}
+
+/* CTA */
+.cta-sec{padding:90px 0}
+.cta-card{background:linear-gradient(135deg,rgba(0,212,255,.11),rgba(159,103,255,.08));border:1px solid rgba(0,212,255,.18);border-radius:var(--rx);padding:72px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,.07),transparent 70%);pointer-events:none}
+.cta-card>*{position:relative;z-index:1}
+.cta-actions{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px}
+.cta-ph{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--teal)}
+.cta-ph i{font-size:22px}
+.cta-ph-sub{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:2px;text-transform:uppercase;letter-spacing:1px}
+
+/* CONTACT */
+.ct-sec{padding:112px 0}
+.ct-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
+.ct-items{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.ct-item{display:flex;align-items:flex-start;gap:13px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:var(--ease)}
+.ct-item:hover{border-color:rgba(0,212,255,.22);background:var(--card2)}
+.ct-ic{width:42px;height:42px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ct-it{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.ct-iv{font-size:13px;line-height:1.6}
+.ct-form-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:44px}
+.ct-form-wrap h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.ct-form-wrap>p{font-size:14px;color:var(--t2);margin-bottom:28px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{margin-bottom:0}
+.ff.full{grid-column:1/-1}
+.flbl{display:block;font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.finp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-size:14px;color:var(--t);font-family:'Inter',sans-serif;transition:var(--ease);outline:none}
+.finp::placeholder{color:var(--t3)}
+.finp:focus{border-color:rgba(0,212,255,.38);background:rgba(0,212,255,.04);box-shadow:0 0 0 3px rgba(0,212,255,.07)}
+select.finp{cursor:pointer}
+select.finp option{background:var(--bg2)}
+textarea.finp{resize:vertical;min-height:110px}
+.f-sub{width:100%;padding:15px;margin-top:6px;font-size:15px;border-radius:10px}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:72px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-brand p{font-size:13px;color:var(--t2);line-height:1.72;margin:14px 0 22px}
+.ft-socs{display:flex;gap:9px}
+.ft-soc{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--t2);transition:var(--ease)}
+.ft-soc:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.28);color:var(--teal);transform:translateY(-3px)}
+.ft-col h5{font-size:13px;font-weight:700;margin-bottom:18px;letter-spacing:.5px}
+.ft-links{display:flex;flex-direction:column;gap:9px}
+.ft-links a{font-size:13px;color:var(--t2);transition:var(--ease);display:flex;align-items:center;gap:5px}
+.ft-links a:hover{color:var(--teal);padding-left:5px}
+.ft-news p{font-size:13px;color:var(--t2);margin-bottom:14px;line-height:1.65}
+.nform{display:flex;gap:7px}
+.ninp{flex:1;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--t);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:var(--ease)}
+.ninp::placeholder{color:var(--t3)}
+.ninp:focus{border-color:rgba(0,212,255,.35)}
+.nbtn{width:42px;height:42px;background:var(--grad);border:none;border-radius:9px;color:#050D22;font-size:15px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nbtn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,212,255,.28)}
+.ft-bot{border-top:1px solid var(--border);padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-bot p{font-size:12px;color:var(--t3)}
+.ft-bot-lnks{display:flex;gap:22px}
+.ft-bot-lnks a{font-size:12px;color:var(--t3);transition:color .3s}
+.ft-bot-lnks a:hover{color:var(--teal)}
+
+/* GALLERY */
+.gal-sec{padding:112px 0;background:linear-gradient(180deg,transparent,rgba(0,212,255,.025),transparent)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-item{position:relative;height:240px;border-radius:var(--rl);overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:var(--ease)}
+.gal-item:nth-child(1),.gal-item:nth-child(4){height:260px}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+.gal-item:hover img{transform:scale(1.07)}
+.gal-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,13,34,.7) 0%,rgba(0,212,255,.12) 100%);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;opacity:0;transition:opacity .35s}
+.gal-item:hover .gal-ov{opacity:1}
+.gal-item:hover{border-color:rgba(0,212,255,.3);box-shadow:0 14px 42px rgba(0,0,0,.35),0 0 24px rgba(0,212,255,.1)}
+@media(max-width:768px){.gal-grid{grid-template-columns:repeat(2,1fr)}.gal-item,.gal-item:nth-child(1),.gal-item:nth-child(4){height:180px}}
+@media(max-width:480px){.gal-grid{grid-template-columns:1fr}.gal-item,.gal-item:nth-child(1),.gal-item:nth-child(4){height:200px}}
+.wa-fab{position:fixed;bottom:30px;right:30px;width:58px;height:58px;background:linear-gradient(135deg,#25D366,#20BA58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 8px 28px rgba(37,211,102,.38);z-index:500;transition:var(--ease);cursor:pointer}
+.wa-fab:hover{transform:scale(1.1) translateY(-4px);box-shadow:0 14px 36px rgba(37,211,102,.5)}
+.stbtn{position:fixed;bottom:100px;right:30px;width:42px;height:42px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--teal);z-index:500;cursor:pointer;transition:var(--ease);opacity:0;visibility:hidden}
+.stbtn.vis{opacity:1;visibility:visible}
+.stbtn:hover{background:rgba(0,212,255,.1);transform:translateY(-3px)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis,.rvl.vis,.rvr.vis{opacity:1;transform:translate(0)}
+.svc-grid .svc-card:nth-child(2){transition-delay:.08s}
+.svc-grid .svc-card:nth-child(3){transition-delay:.16s}
+.svc-grid .svc-card:nth-child(5){transition-delay:.08s}
+.svc-grid .svc-card:nth-child(6){transition-delay:.16s}
+.doc-grid .dcard:nth-child(2){transition-delay:.08s}
+.doc-grid .dcard:nth-child(3){transition-delay:.16s}
+.doc-grid .dcard:nth-child(4){transition-delay:.24s}
+.why-grid .wcard:nth-child(2){transition-delay:.08s}
+.why-grid .wcard:nth-child(3){transition-delay:.16s}
+.why-grid .wcard:nth-child(5){transition-delay:.08s}
+.why-grid .wcard:nth-child(6){transition-delay:.16s}
+
+@media(max-width:1080px){
+  .svc-grid,.why-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:900px){
+  .hero-in,.ab-grid,.ct-grid{grid-template-columns:1fr;gap:52px}
+  .proc-grid{grid-template-columns:repeat(2,1fr);gap:36px}
+  .proc-grid::after{display:none}
+  .test-track{grid-template-columns:1fr}
+  .st-grid{grid-template-columns:repeat(2,1fr)}
+  .st-item:nth-child(2){border-right:none}
+  .st-item:nth-child(1),.st-item:nth-child(2){border-bottom:1px solid var(--border)}
+  .hero-in{text-align:center}
+  .hsub,.hero-acts,.hero-stats{margin-left:auto;margin-right:auto;justify-content:center}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:106px;left:0;right:0;background:rgba(5,13,34,.97);backdrop-filter:blur(22px);padding:18px 36px 36px;border-bottom:1px solid var(--border);z-index:999}
+  .nav-links.open .nav-link{padding:11px 0;border-bottom:1px solid var(--border);font-size:16px}
+  .hburg{display:flex}
+  .container{padding:0 20px}
+  .nav-in{padding:0 20px}
+  .chip{display:none}
+  .svc-grid,.why-grid,.blog-grid,.doc-grid{grid-template-columns:1fr}
+  .cta-card{padding:40px 22px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bot{flex-direction:column;text-align:center}
+  .tbar-in{gap:22px}
+  .tdiv{display:none}
+  .ab-flt{display:none}
+  .ins-logos{gap:12px}
+  .fg{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .stitle{font-size:28px}
+  .htitle{font-size:34px}
+  .ab-feats{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:16px}
+  .st-grid{grid-template-columns:1fr}
+  .st-item{border-right:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="l-ring"></div><div class="l-txt">CityCare Clinic</div></div>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <span class="pdot"></span>
+  <strong>24/7 Emergency Services Active</strong> — Immediate care available:
+  <a href="tel:+15559876543">+1 (555) 987-6543</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-ic"><i class="fas fa-heartbeat"></i></div>
+      <span>CityCare</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="appointment.html" class="btn btn-p nav-cta"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    <div class="hburg" id="hburg"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"></div><div class="hgrid"></div>
+  <div class="hblob hb1"></div><div class="hblob hb2"></div>
+  <div class="hero-in">
+    <div>
+      <div class="hero-badge"><i class="fas fa-circle"></i> Trusted Healthcare Since 2012</div>
+      <h1 class="htitle">Your Health is Our<br><span class="grad-text t-line" id="typeTxt">Top Priority</span></h1>
+      <p class="hsub">Experience world-class medical care with board-certified specialists, cutting-edge technology, and a compassionate team dedicated entirely to your well-being.</p>
+      <div class="hero-acts">
+        <a href="appointment.html" class="btn btn-p btn-lg"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+        <a href="services.html" class="btn btn-o btn-lg"><i class="fas fa-stethoscope"></i> Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-num">50K+</div><div class="hs-lbl">Happy Patients</div></div>
+        <div><div class="hs-num">12+</div><div class="hs-lbl">Years Experience</div></div>
+        <div><div class="hs-num">98%</div><div class="hs-lbl">Success Rate</div></div>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="chip chip-a"><i class="fas fa-certificate"></i> HIPAA Certified</div>
+      <div class="chip chip-b"><i class="fas fa-star"></i> 4.9 Rated</div>
+      <div class="chip chip-c"><i class="fas fa-check-circle"></i> ISO Accredited</div>
+      <div class="hero-card">
+        <div class="doc-vis" style="padding:0;overflow:hidden;border-radius:var(--rl)"><img src="images/doctor-1.jpg" alt="Dr. Sarah Johnson" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+        <div class="doc-inf">
+          <div><div class="doc-name">Dr. Sarah Johnson</div><div class="doc-spec">Chief Cardiologist</div></div>
+          <div class="doc-rate"><i class="fas fa-star"></i> 4.9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="tbar">
+  <div class="tbar-in">
+    <div class="titem"><i class="fas fa-certificate"></i> ISO 9001 Certified</div>
+    <div class="tdiv"></div>
+    <div class="titem"><i class="fas fa-shield-alt"></i> HIPAA Compliant</div>
+    <div class="tdiv"></div>
+    <div class="titem"><i class="fas fa-clock"></i> 24/7 Emergency Care</div>
+    <div class="tdiv"></div>
+    <div class="titem"><i class="fas fa-users"></i> 50,000+ Patients Served</div>
+    <div class="tdiv"></div>
+    <div class="titem"><i class="fas fa-award"></i> Best Clinic Award 2023</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="svc-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">What We Offer</div>
+      <h2 class="stitle">Comprehensive <span class="grad-text">Medical Services</span></h2>
+      <p class="ssub">From routine check-ups to advanced procedures — a full spectrum of care tailored to every member of your family.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);color:var(--teal)"><i class="fas fa-tooth"></i></div>
+        <h3>Dental Care</h3>
+        <p>Advanced dental treatments and cosmetic solutions for a healthy, confident smile.</p>
+        <ul class="svc-list">
+          <li style="color:var(--t3)"><span style="background:var(--teal)"></span>Root Canal & Implants</li>
+          <li><span style="background:var(--teal)"></span>Teeth Whitening</li>
+          <li><span style="background:var(--teal)"></span>Orthodontics & Braces</li>
+          <li><span style="background:var(--teal)"></span>Cosmetic Dentistry</li>
+        </ul>
+        <div class="sarr" style="color:var(--teal)">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(159,103,255,.08);border:1px solid rgba(159,103,255,.15);color:var(--purple)"><i class="fas fa-spa"></i></div>
+        <h3>Skin Care</h3>
+        <p>Expert dermatology and aesthetic treatments to rejuvenate and protect your skin.</p>
+        <ul class="svc-list">
+          <li><span style="background:var(--purple)"></span>Acne & Scar Treatment</li>
+          <li><span style="background:var(--purple)"></span>Laser Therapy</li>
+          <li><span style="background:var(--purple)"></span>Anti-Aging Treatments</li>
+          <li><span style="background:var(--purple)"></span>Skin Rejuvenation</li>
+        </ul>
+        <div class="sarr" style="color:var(--purple)">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.15);color:var(--green)"><i class="fas fa-user-md"></i></div>
+        <h3>General Physician</h3>
+        <p>Comprehensive primary care and preventive medicine for the whole family.</p>
+        <ul class="svc-list">
+          <li><span style="background:var(--green)"></span>Full Body Check-Ups</li>
+          <li><span style="background:var(--green)"></span>Disease Diagnosis</li>
+          <li><span style="background:var(--green)"></span>Preventive Medicine</li>
+          <li><span style="background:var(--green)"></span>Health Counseling</li>
+        </ul>
+        <div class="sarr" style="color:var(--green)">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.15);color:#FF5252"><i class="fas fa-heart"></i></div>
+        <h3>Cardiology</h3>
+        <p>Advanced heart care with cutting-edge diagnostics and expert cardiologists.</p>
+        <ul class="svc-list">
+          <li><span style="background:#FF5252"></span>ECG & Stress Tests</li>
+          <li><span style="background:#FF5252"></span>Echocardiography</li>
+          <li><span style="background:#FF5252"></span>Hypertension Care</li>
+          <li><span style="background:#FF5252"></span>Cardiac Rehabilitation</li>
+        </ul>
+        <div class="sarr" style="color:#FF5252">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.15);color:#FFD700"><i class="fas fa-eye"></i></div>
+        <h3>Eye Care</h3>
+        <p>Complete vision care from routine exams to advanced surgical procedures.</p>
+        <ul class="svc-list">
+          <li><span style="background:#FFD700"></span>Vision Testing</li>
+          <li><span style="background:#FFD700"></span>LASIK Surgery</li>
+          <li><span style="background:#FFD700"></span>Cataract Treatment</li>
+          <li><span style="background:#FFD700"></span>Retinal Disorders</li>
+        </ul>
+        <div class="sarr" style="color:#FFD700">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card rv">
+        <div class="sic" style="background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);color:var(--teal)"><i class="fas fa-microscope"></i></div>
+        <h3>Laboratory</h3>
+        <p>State-of-the-art diagnostic testing with fast, accurate results you can count on.</p>
+        <ul class="svc-list">
+          <li><span style="background:var(--teal)"></span>Blood & Urine Tests</li>
+          <li><span style="background:var(--teal)"></span>CT Scans & MRI</li>
+          <li><span style="background:var(--teal)"></span>Ultrasound Imaging</li>
+          <li><span style="background:var(--teal)"></span>Pathology Services</li>
+        </ul>
+        <div class="sarr" style="color:var(--teal)">Explore Service <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="container">
+    <div class="st-grid">
+      <div class="st-item rv"><div class="st-num" data-count="50000">0</div><div class="st-lbl">Happy Patients</div></div>
+      <div class="st-item rv"><div class="st-num" data-count="12">0</div><div class="st-lbl">Years of Excellence</div></div>
+      <div class="st-item rv"><div class="st-num" data-count="98">0</div><div class="st-lbl">Success Rate %</div></div>
+      <div class="st-item rv"><div class="st-num" data-count="24">0</div><div class="st-lbl">Expert Doctors</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-sec">
+  <div class="container">
+    <div class="ab-grid">
+      <div class="ab-vis rvl">
+        <div class="ab-img" style="padding:0;overflow:hidden"><img src="images/gallery-1.jpg" alt="CityCare Clinic" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div class="ab-flt fa"><div class="ab-flt-n">98%</div><div class="ab-flt-l">Patient Satisfaction</div></div>
+        <div class="ab-flt fb"><div class="ab-flt-n">24/7</div><div class="ab-flt-l">Emergency Care</div></div>
+        <div class="ab-badge">✓ Award-Winning Clinic</div>
+      </div>
+      <div class="rvr">
+        <div class="slabel">About CityCare</div>
+        <h2 class="stitle">Why Thousands Trust <span class="grad-text">CityCare Clinic</span></h2>
+        <p class="ssub" style="margin-bottom:28px">For over a decade, CityCare has combined compassionate care with cutting-edge technology to deliver outcomes that truly matter to our patients and their families.</p>
+        <div class="ab-feats">
+          <div class="ab-feat">
+            <div class="af-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-graduation-cap"></i></div>
+            <div><h4>Board-Certified Specialists</h4><p>Physicians with degrees from Harvard, Oxford, Stanford, and UCLA.</p></div>
+          </div>
+          <div class="ab-feat">
+            <div class="af-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-flask"></i></div>
+            <div><h4>Advanced Technology</h4><p>Latest diagnostic equipment for accurate, fast results.</p></div>
+          </div>
+          <div class="ab-feat">
+            <div class="af-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-heart"></i></div>
+            <div><h4>Patient-First Philosophy</h4><p>Every decision centres on your comfort, safety, and recovery.</p></div>
+          </div>
+          <div class="ab-feat">
+            <div class="af-ic" style="background:rgba(255,215,0,.1);color:#FFD700"><i class="fas fa-shield-alt"></i></div>
+            <div><h4>Fully Accredited</h4><p>ISO certified and HIPAA compliant for safety and privacy.</p></div>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-p"><i class="fas fa-info-circle"></i> Learn More About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">How It Works</div>
+      <h2 class="stitle">Your Journey to <span class="grad-text">Better Health</span></h2>
+      <p class="ssub">Getting the care you need is simple, fast, and completely stress-free with CityCare's streamlined process.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="pstep rv">
+        <div class="pnum-wrap"><div class="pnum-ic">1</div></div>
+        <div class="pstep-icon"><i class="fas fa-calendar-plus"></i></div>
+        <h4>Book Appointment</h4>
+        <p>Choose your specialist, select a convenient date, and confirm your slot online in under 2 minutes.</p>
+      </div>
+      <div class="pstep rv">
+        <div class="pnum-wrap"><div class="pnum-ic">2</div></div>
+        <div class="pstep-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h4>Get Confirmation</h4>
+        <p>Receive instant confirmation via email and SMS with your appointment details and reminders.</p>
+      </div>
+      <div class="pstep rv">
+        <div class="pnum-wrap"><div class="pnum-ic">3</div></div>
+        <div class="pstep-icon"><i class="fas fa-hospital-user"></i></div>
+        <h4>Visit the Clinic</h4>
+        <p>Arrive 10 minutes early. Our friendly staff will guide you through a smooth, quick check-in.</p>
+      </div>
+      <div class="pstep rv">
+        <div class="pnum-wrap"><div class="pnum-ic">4</div></div>
+        <div class="pstep-icon"><i class="fas fa-notes-medical"></i></div>
+        <h4>Receive Expert Care</h4>
+        <p>Consult your specialist, receive a personalised treatment plan, and start feeling better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doc-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Our Team</div>
+      <h2 class="stitle">Meet Our <span class="grad-text">Expert Specialists</span></h2>
+      <p class="ssub">Highly qualified professionals who are passionate about delivering the best possible care to every patient they see.</p>
+    </div>
+    <div class="doc-grid">
+      <div class="dcard rv">
+        <div class="dphoto"><img src="images/doctor-1.jpg" alt="Dr. Sarah Johnson" style="width:100%;height:100%;object-fit:cover;display:block"><div class="dov"></div><div class="dspec">Cardiologist</div></div>
+        <div class="dbody"><div class="dname">Dr. Sarah Johnson</div><div class="dexp">15+ yrs · Harvard Medical School</div><div class="drats"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><span class="rcount">4.9 (320 reviews)</span></div></div>
+        <div class="dfoot"><div class="dsocs"><div class="dsoc"><i class="fab fa-linkedin"></i></div><div class="dsoc"><i class="fab fa-twitter"></i></div></div><a href="appointment.html" class="dbk">Book Now <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="dcard rv">
+        <div class="dphoto"><img src="images/doctor-2.jpg" alt="Dr. Michael Chen" style="width:100%;height:100%;object-fit:cover;display:block"><div class="dov"></div><div class="dspec">Dermatologist</div></div>
+        <div class="dbody"><div class="dname">Dr. Michael Chen</div><div class="dexp">12+ yrs · Stanford University</div><div class="drats"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><span class="rcount">4.8 (285 reviews)</span></div></div>
+        <div class="dfoot"><div class="dsocs"><div class="dsoc"><i class="fab fa-linkedin"></i></div><div class="dsoc"><i class="fab fa-twitter"></i></div></div><a href="appointment.html" class="dbk">Book Now <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="dcard rv">
+        <div class="dphoto"><img src="images/doctor-3.jpg" alt="Dr. Amelia Brown" style="width:100%;height:100%;object-fit:cover;display:block"><div class="dov"></div><div class="dspec">General Physician</div></div>
+        <div class="dbody"><div class="dname">Dr. Amelia Brown</div><div class="dexp">10+ yrs · Oxford University</div><div class="drats"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><span class="rcount">4.7 (240 reviews)</span></div></div>
+        <div class="dfoot"><div class="dsocs"><div class="dsoc"><i class="fab fa-linkedin"></i></div><div class="dsoc"><i class="fab fa-twitter"></i></div></div><a href="appointment.html" class="dbk">Book Now <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="dcard rv">
+        <div class="dphoto"><img src="images/doctor-4.jpg" alt="Dr. James Wilson" style="width:100%;height:100%;object-fit:cover;display:block"><div class="dov"></div><div class="dspec">Dentist</div></div>
+        <div class="dbody"><div class="dname">Dr. James Wilson</div><div class="dexp">11+ yrs · UCLA Dentistry</div><div class="drats"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><span class="rcount">4.9 (310 reviews)</span></div></div>
+        <div class="dfoot"><div class="dsocs"><div class="dsoc"><i class="fab fa-linkedin"></i></div><div class="dsoc"><i class="fab fa-twitter"></i></div></div><a href="appointment.html" class="dbk">Book Now <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Our Advantages</div>
+      <h2 class="stitle">Why <span class="grad-text">CityCare</span> Stands Out</h2>
+      <p class="ssub">We go beyond treating illness — we invest in long-term relationships and your lasting health journey.</p>
+    </div>
+    <div class="why-grid">
+      <div class="wcard rv"><div class="wic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-brain"></i></div><h4>AI-Assisted Diagnosis</h4><p>Advanced AI tools integrated with physician expertise for faster, more accurate diagnoses and personalised treatment plans.</p></div>
+      <div class="wcard rv"><div class="wic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-mobile-alt"></i></div><h4>Digital Health Records</h4><p>Access your complete medical history, lab results, and prescriptions securely from any device at any time.</p></div>
+      <div class="wcard rv"><div class="wic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-video"></i></div><h4>Telemedicine Available</h4><p>Consult with our specialists from home with secure, high-quality video consultations available 7 days a week.</p></div>
+      <div class="wcard rv"><div class="wic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-dollar-sign"></i></div><h4>Transparent Pricing</h4><p>No hidden charges or surprises. Clear estimates and flexible payment options to make quality care accessible to all.</p></div>
+      <div class="wcard rv"><div class="wic" style="background:rgba(255,82,82,.1);color:#FF5252"><i class="fas fa-ambulance"></i></div><h4>Emergency Response</h4><p>24/7 emergency team on standby with sub-5-minute response times. Fast, life-saving care when you need it most.</p></div>
+      <div class="wcard rv"><div class="wic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-leaf"></i></div><h4>Holistic Wellness</h4><p>Beyond treatment: nutritional guidance, mental health support, and lifestyle programs to help you thrive every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Health Insights</div>
+      <h2 class="stitle">Latest <span class="grad-text">Health Tips & News</span></h2>
+      <p class="ssub">Expert-curated articles, wellness tips, and medical breakthroughs from our specialists.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="bcard rv">
+        <div class="bimg" style="background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,176,216,.08));color:rgba(0,212,255,.6)"><i class="fas fa-heart"></i><span class="btag" style="color:var(--teal)">Cardiology</span></div>
+        <div class="bbody">
+          <div class="bmeta"><span><i class="far fa-calendar"></i> Mar 10, 2025</span><span><i class="far fa-clock"></i> 5 min read</span></div>
+          <h3>10 Daily Habits That Keep Your Heart Strong and Healthy</h3>
+          <p>Dr. Sarah Johnson shares evidence-based lifestyle changes that dramatically reduce your risk of heart disease.</p>
+          <div class="bread" style="color:var(--teal)">Read Article <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="bcard rv">
+        <div class="bimg" style="background:linear-gradient(135deg,rgba(159,103,255,.2),rgba(124,58,237,.08));color:rgba(159,103,255,.6)"><i class="fas fa-spa"></i><span class="btag" style="color:var(--purple)">Dermatology</span></div>
+        <div class="bbody">
+          <div class="bmeta"><span><i class="far fa-calendar"></i> Feb 28, 2025</span><span><i class="far fa-clock"></i> 4 min read</span></div>
+          <h3>The Skincare Routine Dermatologists Actually Recommend</h3>
+          <p>Dr. Michael Chen breaks down science-backed steps that truly work, and the expensive myths you can safely skip.</p>
+          <div class="bread" style="color:var(--purple)">Read Article <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="bcard rv">
+        <div class="bimg" style="background:linear-gradient(135deg,rgba(0,230,118,.2),rgba(0,200,100,.08));color:rgba(0,230,118,.6)"><i class="fas fa-brain"></i><span class="btag" style="color:var(--green)">Wellness</span></div>
+        <div class="bbody">
+          <div class="bmeta"><span><i class="far fa-calendar"></i> Feb 15, 2025</span><span><i class="far fa-clock"></i> 6 min read</span></div>
+          <h3>Managing Stress in 2025: New Approaches from Our Wellness Team</h3>
+          <p>Innovative, research-backed techniques for stress management in today's fast-paced world, curated by our specialists.</p>
+          <div class="bread" style="color:var(--green)">Read Article <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Patient Stories</div>
+      <h2 class="stitle">What Our Patients <span class="grad-text">Say About Us</span></h2>
+      <p class="ssub">Real experiences from the people who matter most — our patients.</p>
+    </div>
+    <div class="test-track" id="testTrack">
+      <div class="tcard rv"><div class="tq">"</div><p class="ttxt">CityCare completely changed my perspective on healthcare. The staff is warm, the doctors are thorough, and the facilities are top-notch. Dr. Johnson caught a cardiac issue two other clinics had missed!</p><div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="tauth"><div class="tav" style="background:linear-gradient(135deg,#00D4FF,#0099BB)">E</div><div><div class="tname">Emma Davis</div><div class="trole">Patient since 2019</div></div></div></div>
+      <div class="tcard rv"><div class="tq">"</div><p class="ttxt">The online booking is seamless, I never wait more than 10 minutes. Dr. Chen transformed my skin in just 3 sessions. Worth every penny — I feel so much more confident now.</p><div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="tauth"><div class="tav" style="background:linear-gradient(135deg,#9F67FF,#7C3AED)">J</div><div><div class="tname">John Martinez</div><div class="trole">Patient since 2021</div></div></div></div>
+      <div class="tcard rv"><div class="tq">"</div><p class="ttxt">I brought my entire family here and every experience has been excellent. Dr. Brown is the most attentive general physician I've ever seen. They genuinely care about outcomes.</p><div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="tauth"><div class="tav" style="background:linear-gradient(135deg,#00E676,#00B050)">S</div><div><div class="tname">Sophie Anderson</div><div class="trole">Patient since 2020</div></div></div></div>
+      <div class="tcard hidden"><div class="tq">"</div><p class="ttxt">After a dental emergency, CityCare's team was available within the hour. Dr. Wilson performed a complex procedure with zero pain and the follow-up care was exceptional.</p><div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="tauth"><div class="tav" style="background:linear-gradient(135deg,#FFD700,#FFA000)">R</div><div><div class="tname">Robert Thompson</div><div class="trole">Patient since 2022</div></div></div></div>
+    </div>
+    <div class="tcontrols"><button class="tcbtn" onclick="rotT(-1)"><i class="fas fa-chevron-left"></i></button><button class="tcbtn" onclick="rotT(1)"><i class="fas fa-chevron-right"></i></button></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Our Facility</div>
+      <h2 class="stitle">A Look Inside <span class="grad-text">CityCare Clinic</span></h2>
+      <p class="ssub">State-of-the-art facilities, modern equipment, and a welcoming environment designed around your comfort.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item rv" onclick="openLB(0)"><img src="images/gallery-1.jpg" alt="Clinic Interior"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gal-item rv" onclick="openLB(1)"><img src="images/gallery-2.jpg" alt="Medical Equipment"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gal-item rv" onclick="openLB(2)"><img src="images/gallery-3.jpg" alt="Doctor Consultation"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gal-item rv" onclick="openLB(3)"><img src="images/gallery-4.jpg" alt="Hospital Ward"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gal-item rv" onclick="openLB(4)"><img src="images/gallery-5.jpg" alt="Waiting Area"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gal-item rv" onclick="openLB(5)"><img src="images/gallery-6.jpg" alt="Lab Area"><div class="gal-ov"><i class="fas fa-expand-alt"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lb" onclick="if(event.target===this)closeLB()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(8px)">
+  <button onclick="lbNav(-1)" style="position:absolute;left:22px;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:18px;cursor:pointer;z-index:2"><i class="fas fa-chevron-left"></i></button>
+  <button onclick="lbNav(1)"  style="position:absolute;right:22px;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:18px;cursor:pointer;z-index:2"><i class="fas fa-chevron-right"></i></button>
+  <button onclick="closeLB()" style="position:absolute;top:22px;right:22px;width:42px;height:42px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;font-size:17px;cursor:pointer;z-index:2"><i class="fas fa-times"></i></button>
+  <img id="lbImg" src="" alt="" style="max-width:88vw;max-height:85vh;object-fit:contain;border-radius:14px;box-shadow:0 28px 80px rgba(0,0,0,.6);transition:opacity .25s">
+  <div id="lbCap" style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:rgba(255,255,255,.8);font-size:13px;padding:7px 18px;border-radius:50px;backdrop-filter:blur(10px)"></div>
+</div>
+
+<!-- INSURANCE -->
+<section class="ins-sec">
+  <div class="container">
+    <div class="ins-lbl">Accepted Insurance Partners</div>
+    <div class="ins-logos">
+      <div class="ilogo">BlueCross</div><div class="ilogo">Aetna</div><div class="ilogo">Cigna</div>
+      <div class="ilogo">United Health</div><div class="ilogo">Humana</div><div class="ilogo">Medicare</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="container">
+    <div class="cta-card rv">
+      <div class="slabel" style="justify-content:center">Book Your Visit</div>
+      <h2 class="stitle">Ready to Take Charge <span class="grad-text">of Your Health?</span></h2>
+      <p class="ssub" style="margin:0 auto">Join over 50,000 patients who trust CityCare for all their healthcare needs. Booking takes less than 2 minutes.</p>
+      <div class="cta-actions">
+        <a href="appointment.html" class="btn btn-p btn-lg"><i class="fas fa-calendar-plus"></i> Book Appointment Now</a>
+        <div class="cta-ph"><i class="fas fa-phone-alt"></i><div><div class="cta-ph-sub">Call Us Directly</div>+1 (555) 123-4567</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="ct-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Get In Touch</div>
+      <h2 class="stitle">Have Questions? <span class="grad-text">We're Here</span></h2>
+      <p class="ssub">Our team is ready to help with anything — services, appointments, or medical concerns.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="rvl">
+        <div style="font-size:22px;font-weight:800;margin-bottom:6px">Contact CityCare</div>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:4px">Reach out through any channel below. We respond within 24 hours, or call for immediate help.</p>
+        <div class="ct-items">
+          <div class="ct-item"><div class="ct-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-map-marker-alt"></i></div><div><div class="ct-it">Location</div><div class="ct-iv">123 Medical Avenue, City Center<br>Healthcare District 45000</div></div></div>
+          <div class="ct-item"><div class="ct-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-phone"></i></div><div><div class="ct-it">Phone</div><div class="ct-iv">+1 (555) 123-4567 · Main<br>+1 (555) 987-6543 · Emergency</div></div></div>
+          <div class="ct-item"><div class="ct-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-envelope"></i></div><div><div class="ct-it">Email</div><div class="ct-iv">info@citycareclinic.com<br>appointments@citycareclinic.com</div></div></div>
+          <div class="ct-item"><div class="ct-ic" style="background:rgba(255,215,0,.1);color:#FFD700"><i class="fas fa-clock"></i></div><div><div class="ct-it">Working Hours</div><div class="ct-iv">Mon–Fri: 8:00 AM – 8:00 PM<br>Sat–Sun: 10:00 AM – 6:00 PM</div></div></div>
+        </div>
+      </div>
+      <div class="ct-form-wrap rvr">
+        <h3>Send Us a Message</h3>
+        <p>We'll get back to you as soon as possible.</p>
+        <form id="ctForm" onsubmit="handleForm(event)">
+          <div class="fg">
+            <div class="ff"><label class="flbl">Full Name</label><input type="text" class="finp" placeholder="Your name" required></div>
+            <div class="ff"><label class="flbl">Email Address</label><input type="email" class="finp" placeholder="your@email.com" required></div>
+            <div class="ff"><label class="flbl">Phone Number</label><input type="tel" class="finp" placeholder="+1 (555) 000-0000"></div>
+            <div class="ff"><label class="flbl">Subject</label>
+              <select class="finp"><option value="">Select subject</option><option>Appointment Query</option><option>Service Inquiry</option><option>Billing Question</option><option>Feedback</option><option>Other</option></select></div>
+            <div class="ff full"><label class="flbl">Message</label><textarea class="finp" placeholder="How can we help you?" required></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-p f-sub"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="logo" style="margin-bottom:14px"><div class="logo-ic"><i class="fas fa-heartbeat"></i></div><span>CityCare</span></div>
+        <p>Your trusted healthcare partner for premium medical services and compassionate care. Committed to excellence since 2012.</p>
+        <div class="ft-socs">
+          <a href="#" class="ft-soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/555123456" class="ft-soc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h5>Quick Links</h5>
+        <div class="ft-links">
+          <a href="index.html">Home</a><a href="services.html">Our Services</a>
+          <a href="about.html">About Us</a><a href="doctors.html">Our Doctors</a>
+          <a href="appointment.html">Book Appointment</a><a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h5>Our Services</h5>
+        <div class="ft-links">
+          <a href="services.html">Dental Care</a><a href="services.html">Skin Care</a>
+          <a href="services.html">General Medicine</a><a href="services.html">Cardiology</a>
+          <a href="services.html">Eye Care</a><a href="services.html">Laboratory</a>
+        </div>
+      </div>
+      <div class="ft-col ft-news">
+        <h5>Stay Informed</h5>
+        <p>Subscribe for health tips, new services, and important clinic updates.</p>
+        <div class="nform">
+          <input type="email" class="ninp" placeholder="Your email address" id="nemail">
+          <button class="nbtn" onclick="doNewsletterSub()"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p>© 2025 CityCare Clinic. All Rights Reserved.</p>
+      <div class="ft-bot-lnks"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATS -->
+<a href="https://wa.me/555123456" class="wa-fab"><i class="fab fa-whatsapp"></i></a>
+<button class="stbtn" id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Lightbox
+const lbSrcs=[
+  {src:'images/gallery-1.jpg',cap:'Clinic Interior'},
+  {src:'images/gallery-2.jpg',cap:'Medical Equipment'},
+  {src:'images/gallery-3.jpg',cap:'Doctor Consultation'},
+  {src:'images/gallery-4.jpg',cap:'Hospital Ward'},
+  {src:'images/gallery-5.jpg',cap:'Waiting Area'},
+  {src:'images/gallery-6.jpg',cap:'Lab Area'}
+];
+let lbIdx=0;
+const lbEl=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+function openLB(i){lbIdx=i;lbEl.style.display='flex';setLB();document.body.style.overflow='hidden'}
+function closeLB(){lbEl.style.display='none';document.body.style.overflow=''}
+function lbNav(d){lbIdx=(lbIdx+d+lbSrcs.length)%lbSrcs.length;lbImg.style.opacity='0';setTimeout(setLB,150)}
+function setLB(){const it=lbSrcs[lbIdx];lbImg.src=it.src;lbImg.alt=it.cap;lbCap.textContent=it.cap+' ('+(lbIdx+1)+' / '+lbSrcs.length+')';lbImg.style.opacity='1'}
+document.addEventListener('keydown',e=>{if(lbEl.style.display==='flex'){if(e.key==='ArrowLeft')lbNav(-1);if(e.key==='ArrowRight')lbNav(1);if(e.key==='Escape')closeLB()}});
+
+// Loader
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),1100));
+
+// Hamburger
+const hburg=document.getElementById('hburg'),navLinks=document.getElementById('navLinks');
+hburg.addEventListener('click',()=>{
+  const o=navLinks.classList.toggle('open');
+  const [s0,s1,s2]=hburg.querySelectorAll('span');
+  s0.style.transform=o?'rotate(45deg) translate(5px,5px)':'';
+  s1.style.opacity=o?'0':'1';
+  s2.style.transform=o?'rotate(-45deg) translate(5px,-5px)':'';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))navLinks.classList.remove('open')});
+
+// Typing
+const phrases=['Top Priority','Everything to Us','Our Passion','Our Purpose'],tel=document.getElementById('typeTxt');
+let pi=0,ci=0,del=false;
+(function type(){
+  const p=phrases[pi];
+  if(del){tel.textContent=p.substring(0,ci--);if(ci<0){del=false;pi=(pi+1)%phrases.length;setTimeout(type,550);return;}}
+  else{tel.textContent=p.substring(0,ci++);if(ci>p.length){del=true;setTimeout(type,1900);return;}}
+  setTimeout(type,del?55:115);
+})();
+
+// Scroll top
+const stbtn=document.getElementById('stbtn');
+window.addEventListener('scroll',()=>stbtn.classList.toggle('vis',scrollY>400));
+
+// Reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.1,rootMargin:'0px 0px -55px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// Counters
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,dur=2000,start=Date.now();
+    (function tick(){
+      const t=Math.min((Date.now()-start)/dur,1),ease=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      const cur=Math.floor(ease*target);
+      if(target===50000)el.textContent=cur>=1000?(cur/1000).toFixed(cur>=50000?0:1)+'K+':cur;
+      else if(target===98)el.textContent=cur+'%';
+      else if(target===12||target===24)el.textContent=cur+(cur>=target?'+':'');
+      else el.textContent=cur;
+      if(t<1)requestAnimationFrame(tick);
+    })();
+    co.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// Testimonials rotation
+const tcards=document.querySelectorAll('.tcard');
+let tOff=0;
+function rotT(d){
+  tOff=(tOff+d+tcards.length)%tcards.length;
+  const vis=window.innerWidth<900?1:3;
+  tcards.forEach((c,i)=>c.classList.toggle('hidden',((i-tOff+tcards.length)%tcards.length)>=vis));
+}
+setInterval(()=>rotT(1),5000);
+
+// Form
+function handleForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]'),orig=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Sending...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-check"></i> Message Sent!';
+    btn.style.background='linear-gradient(135deg,#00E676,#00B050)';
+    setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;btn.style.background='';e.target.reset();},3200);
+  },1800);
+}
+
+// Newsletter
+function doNewsletterSub(){
+  const inp=document.getElementById('nemail');
+  if(!inp.value.includes('@'))return;
+  inp.style.borderColor='rgba(0,230,118,.5)';
+  const v=inp.value;inp.value='Subscribed! ✓';
+  setTimeout(()=>{inp.style.borderColor='';inp.value='';},3200);
+}
+</script>
+</body>
+</html>

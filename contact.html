@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us — CityCare Clinic</title>
+<meta name="description" content="Contact CityCare Clinic — get directions, call us, or send a message. We're here to help 24/7.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050D22;--bg2:#091228;--bg3:#0D1A36;
+  --card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);
+  --teal:#00D4FF;--purple:#9F67FF;--green:#00E676;--gold:#FFD700;--red:#FF5252;
+  --t:#fff;--t2:rgba(255,255,255,.72);--t3:rgba(255,255,255,.42);
+  --border:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,#00D4FF,#9F67FF);
+  --shadow:0 8px 40px rgba(0,0,0,.45);
+  --r:14px;--rl:22px;--rx:28px;
+  --ease:all .35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block}
+.container{max-width:1220px;margin:0 auto;padding:0 40px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:var(--ease);border:none;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s}
+.btn:hover::after{left:100%}
+.btn-p{background:var(--grad);color:#050D22;box-shadow:0 10px 28px rgba(0,212,255,.28)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,212,255,.42)}
+.btn-o{background:transparent;color:var(--t);border:1.5px solid rgba(255,255,255,.18)}
+.btn-o:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.btn i{transition:transform .3s}.btn:hover i{transform:translateX(4px)}
+.btn-lg{padding:18px 44px;font-size:17px}
+
+/* SECTION TYPE */
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.slabel::before{content:'';width:20px;height:2px;background:var(--teal);display:block}
+.stitle{font-family:'Sora',sans-serif;font-size:clamp(28px,3.8vw,50px);font-weight:800;line-height:1.13;margin-bottom:18px}
+.ssub{font-size:17px;color:var(--t2);line-height:1.75;max-width:600px}
+.section-hd{text-align:center;margin-bottom:68px}
+.section-hd .ssub{margin:0 auto}
+
+/* EMERGENCY BAR */
+.ebar{background:linear-gradient(90deg,rgba(255,82,82,.12),rgba(255,82,82,.06),rgba(255,82,82,.12));border-bottom:1px solid rgba(255,82,82,.18);padding:7px 0;text-align:center;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);position:sticky;top:0;z-index:1001}
+.pdot{display:inline-block;width:7px;height:7px;background:#FF5252;border-radius:50%;margin-right:8px;vertical-align:middle;animation:live 1.5s ease-in-out infinite}
+.ebar a{color:#FF5252;font-weight:700;margin-left:8px}
+@keyframes live{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.7)}50%{box-shadow:0 0 0 8px rgba(255,82,82,0)}}
+
+/* NAVBAR */
+.nav{background:rgba(5,13,34,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);height:70px;display:flex;align-items:center;position:sticky;top:36px;z-index:1000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:0 auto;padding:0 40px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:21px;font-weight:800}
+.logo-ic{width:36px;height:36px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#050D22}
+.logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-link{font-size:14px;font-weight:600;color:var(--t2);transition:color .3s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav-link:hover,.nav-link.active{color:var(--t)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hburg span{display:block;width:22px;height:2px;background:var(--t);border-radius:2px;transition:var(--ease)}
+
+/* PAGE HERO */
+.phero{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 40px 80px}
+.phero-bg{position:absolute;inset:0}
+.phero-img{width:100%;height:100%;object-fit:cover;opacity:.14}
+.phero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,34,.5) 0%,rgba(5,13,34,.95) 100%)}
+.phero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 0,black,transparent)}
+.phero-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.09),transparent 70%);top:0;left:50%;transform:translateX(-50%)}
+.phero-content{position:relative;z-index:10;text-align:center;max-width:780px}
+.breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--t3);margin-bottom:20px;font-weight:600;letter-spacing:.5px}
+.breadcrumb a{color:var(--teal)}
+.breadcrumb i{font-size:8px}
+.phero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,5.5vw,64px);font-weight:900;line-height:1.1;margin-bottom:18px}
+.phero p{font-size:18px;color:var(--t2);line-height:1.72;max-width:560px;margin:0 auto 36px}
+.phc-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.phc{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:7px 15px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+
+/* QUICK CHANNELS STRIP */
+.qstrip{padding:0;background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(159,103,255,.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.qstrip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.qitem{display:flex;align-items:center;gap:16px;padding:26px 28px;border-right:1px solid var(--border);cursor:pointer;transition:var(--ease);text-decoration:none;color:var(--t)}
+.qitem:last-child{border-right:none}
+.qitem:hover{background:rgba(255,255,255,.03)}
+.qitem:hover .qi-ic{transform:scale(1.08) rotate(-5deg)}
+.qi-ic{width:48px;height:48px;flex-shrink:0;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .35s}
+.qi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:4px}
+.qi-val{font-size:14px;font-weight:700;line-height:1.3}
+.qi-sub{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* MAIN CONTACT SECTION */
+.contact-sec{padding:100px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:52px;align-items:start}
+
+/* Left side — info */
+.ci-head h2{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;margin-bottom:10px}
+.ci-head p{font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:32px}
+.ci-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.ci-card{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:var(--ease);cursor:pointer}
+.ci-card:hover{background:var(--card2);border-color:rgba(0,212,255,.2);transform:translateX(6px)}
+.ci-card:hover .cic-ic{transform:scale(1.1) rotate(-5deg)}
+.cic-ic{width:44px;height:44px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--ease)}
+.cic-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:5px}
+.cic-val{font-size:13px;color:var(--t);line-height:1.7;font-weight:500}
+
+/* Hours card */
+.hours-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin-bottom:28px}
+.hours-head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-bottom:16px}
+.hours-head i{color:var(--gold)}
+.hours-rows{display:flex;flex-direction:column;gap:9px}
+.hours-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.04)}
+.hours-row:last-child{border-bottom:none;padding-bottom:0}
+.hours-day{color:var(--t2);font-weight:500}
+.hours-time{font-weight:700;display:flex;align-items:center;gap:6px}
+.hdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.open-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);color:var(--green);font-size:10px;font-weight:800;padding:3px 9px;border-radius:50px}
+
+/* Social row */
+.soc-row{display:flex;gap:9px}
+.soc-btn{width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--t2);transition:var(--ease);cursor:pointer}
+.soc-btn:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.3);color:var(--teal);transform:translateY(-3px)}
+
+/* Right side — form */
+.cf-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:50px 48px;position:relative;overflow:hidden}
+.cf-wrap::before{content:'';position:absolute;top:-1px;left:12%;right:12%;height:2px;background:var(--grad);border-radius:0 0 3px 3px}
+.cf-title{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px}
+.cf-sub{font-size:14px;color:var(--t2);margin-bottom:32px;line-height:1.6}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{position:relative}
+.ff.full{grid-column:1/-1}
+.flbl{display:block;font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.finp{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--t);font-family:'Inter',sans-serif;transition:var(--ease);outline:none}
+.finp::placeholder{color:var(--t3)}
+.finp:focus{border-color:rgba(0,212,255,.4);background:rgba(0,212,255,.04);box-shadow:0 0 0 4px rgba(0,212,255,.07)}
+select.finp{cursor:pointer}
+select.finp option{background:var(--bg2)}
+textarea.finp{resize:vertical;min-height:120px;line-height:1.6}
+.cf-check{display:flex;align-items:flex-start;gap:10px;grid-column:1/-1;margin-top:2px}
+.cf-check input{width:16px;height:16px;margin-top:2px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+.cf-check label{font-size:13px;color:var(--t2);line-height:1.55;cursor:pointer}
+.cf-check a{color:var(--teal)}
+.fsub{width:100%;padding:16px;font-size:16px;border-radius:12px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:10px;grid-column:1/-1}
+.fsub.success{background:linear-gradient(135deg,#00E676,#00B050)!important;box-shadow:0 10px 28px rgba(0,230,118,.28)!important}
+
+/* Response time badge */
+.resp-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.18);border-radius:50px;padding:7px 15px;font-size:12px;font-weight:700;color:var(--green);margin-bottom:24px}
+.resp-badge i{animation:live 1.5s infinite}
+
+/* MAP */
+.map-sec{padding:0 0 100px}
+.map-wrap{border-radius:var(--rx);overflow:hidden;border:1px solid var(--border);height:460px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.38)}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block;filter:grayscale(20%) contrast(1.05)}
+.map-overlay-card{position:absolute;top:22px;left:22px;background:rgba(5,13,34,.9);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;z-index:10;min-width:220px}
+.moc-title{font-size:14px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.moc-title i{color:var(--teal)}
+.moc-addr{font-size:12px;color:var(--t2);line-height:1.65;margin-bottom:12px}
+.moc-dir{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal);transition:gap .3s;cursor:pointer}
+.moc-dir:hover{gap:10px}
+
+/* FAQ */
+.faq-sec{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(159,103,255,.025),transparent)}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--ease)}
+.faq-item.open{border-color:rgba(0,212,255,.2);background:var(--card2)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;cursor:pointer;gap:14px;font-size:14px;font-weight:700;user-select:none}
+.faq-q i{font-size:13px;color:var(--teal);flex-shrink:0;transition:transform .35s}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a-inner{padding:0 22px 20px;font-size:13px;color:var(--t2);line-height:1.8}
+
+/* DEPT CARDS */
+.dept-sec{padding:100px 0}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dept-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:28px 26px;display:flex;align-items:flex-start;gap:16px;transition:var(--ease)}
+.dept-card:hover{background:var(--card2);border-color:rgba(0,212,255,.18);transform:translateY(-5px);box-shadow:var(--shadow)}
+.dept-ic{width:48px;height:48px;flex-shrink:0;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.dept-card h4{font-size:15px;font-weight:800;margin-bottom:4px}
+.dept-card p{font-size:12px;color:var(--t3);margin-bottom:8px}
+.dept-phone{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}
+
+/* CTA */
+.cta-sec{padding:88px 0}
+.cta-card{background:linear-gradient(135deg,rgba(0,212,255,.11),rgba(159,103,255,.08));border:1px solid rgba(0,212,255,.18);border-radius:var(--rx);padding:80px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,.07),transparent 70%)}
+.cta-card::after{content:'';position:absolute;top:-1px;left:10%;right:10%;height:2px;background:var(--grad)}
+.cta-card>*{position:relative;z-index:1}
+.cta-acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:72px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-brand p{font-size:13px;color:var(--t2);line-height:1.72;margin:14px 0 22px}
+.ft-socs{display:flex;gap:9px}
+.ft-soc{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--t2);transition:var(--ease)}
+.ft-soc:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.28);color:var(--teal);transform:translateY(-3px)}
+.ft-col h5{font-size:13px;font-weight:700;margin-bottom:18px}
+.ft-links{display:flex;flex-direction:column;gap:9px}
+.ft-links a{font-size:13px;color:var(--t2);transition:var(--ease)}
+.ft-links a:hover{color:var(--teal);padding-left:5px}
+.ninp{flex:1;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--t);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:var(--ease)}
+.ninp::placeholder{color:var(--t3)}
+.ninp:focus{border-color:rgba(0,212,255,.35)}
+.nform{display:flex;gap:7px;margin-top:14px}
+.nbtn{width:42px;height:42px;background:var(--grad);border:none;border-radius:9px;color:#050D22;font-size:15px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nbtn:hover{transform:translateY(-2px)}
+.ft-bot{border-top:1px solid var(--border);padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-bot p{font-size:12px;color:var(--t3)}
+.ft-bot-lnks{display:flex;gap:22px}
+.ft-bot-lnks a{font-size:12px;color:var(--t3);transition:color .3s}
+.ft-bot-lnks a:hover{color:var(--teal)}
+
+/* FLOATS */
+.wa-fab{position:fixed;bottom:30px;right:30px;width:58px;height:58px;background:linear-gradient(135deg,#25D366,#20BA58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 8px 28px rgba(37,211,102,.38);z-index:500;transition:var(--ease)}
+.wa-fab:hover{transform:scale(1.1) translateY(-4px)}
+.stbtn{position:fixed;bottom:100px;right:30px;width:42px;height:42px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--teal);z-index:500;cursor:pointer;transition:var(--ease);opacity:0;visibility:hidden}
+.stbtn.vis{opacity:1;visibility:visible}
+.stbtn:hover{background:rgba(0,212,255,.1);transform:translateY(-3px)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis,.rvl.vis,.rvr.vis{opacity:1;transform:translate(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+@media(max-width:1080px){
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .dept-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .qstrip-grid{grid-template-columns:repeat(2,1fr)}
+  .qitem:nth-child(2){border-right:none}
+  .qitem:nth-child(1),.qitem:nth-child(2){border-bottom:1px solid var(--border)}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:106px;left:0;right:0;background:rgba(5,13,34,.97);backdrop-filter:blur(22px);padding:18px 36px 36px;border-bottom:1px solid var(--border);z-index:999}
+  .nav-links.open .nav-link{padding:11px 0;border-bottom:1px solid var(--border);font-size:16px}
+  .hburg{display:flex}
+  .container{padding:0 20px}
+  .nav-in{padding:0 20px}
+  .fg{grid-template-columns:1fr}
+  .cf-wrap{padding:32px 24px}
+  .cta-card{padding:44px 22px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bot{flex-direction:column;text-align:center}
+  .qstrip-grid{grid-template-columns:1fr}
+  .qitem{border-right:none!important;border-bottom:1px solid var(--border)}
+  .qitem:last-child{border-bottom:none}
+  .faq-grid{grid-template-columns:1fr}
+  .dept-grid{grid-template-columns:1fr}
+  .map-wrap{height:340px}
+  .map-overlay-card{display:none}
+  .phc-row{display:none}
+}
+@media(max-width:480px){
+  .contact-grid{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <span class="pdot"></span><strong>24/7 Emergency Services Active</strong> — Call immediately:
+  <a href="tel:+15559876543">+1 (555) 987-6543</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-ic"><i class="fas fa-heartbeat"></i></div>
+      <span>CityCare</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+      <li><a href="appointment.html" class="nav-link">Appointment</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact</a></li>
+    </ul>
+    <a href="appointment.html" class="btn btn-p nav-cta"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    <div class="hburg" id="hburg"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero-bg">
+    <img src="images/gallery-5.jpg" alt="CityCare Contact" class="phero-img">
+    <div class="phero-ov"></div><div class="phero-grid"></div><div class="phero-glow"></div>
+  </div>
+  <div class="phero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact Us</span>
+    </div>
+    <h1>We're Here to <span class="grad-text">Help You</span></h1>
+    <p>Whether you have a question, need to book an appointment, or require urgent care — our team is ready for you around the clock.</p>
+    <div class="phc-row">
+      <div class="phc" style="color:var(--red);border-color:rgba(255,82,82,.2)"><i class="fas fa-clock"></i> 24/7 Emergency Line</div>
+      <div class="phc" style="color:var(--green);border-color:rgba(0,230,118,.2)"><i class="fas fa-reply"></i> Replies Within 2 Hours</div>
+      <div class="phc" style="color:var(--teal);border-color:rgba(0,212,255,.2)"><i class="fas fa-video"></i> Telemedicine Available</div>
+      <div class="phc" style="color:var(--purple);border-color:rgba(159,103,255,.2)"><i class="fab fa-whatsapp"></i> WhatsApp Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CHANNELS STRIP -->
+<div class="qstrip">
+  <div class="container" style="padding:0">
+    <div class="qstrip-grid">
+      <a href="tel:+15551234567" class="qitem">
+        <div class="qi-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-phone-alt"></i></div>
+        <div><div class="qi-lbl">Main Office</div><div class="qi-val">+1 (555) 123-4567</div><div class="qi-sub">Mon–Fri 8AM–8PM</div></div>
+      </a>
+      <a href="tel:+15559876543" class="qitem">
+        <div class="qi-ic" style="background:rgba(255,82,82,.1);color:var(--red)"><i class="fas fa-ambulance"></i></div>
+        <div><div class="qi-lbl">Emergency Line</div><div class="qi-val">+1 (555) 987-6543</div><div class="qi-sub">Available 24/7</div></div>
+      </a>
+      <a href="mailto:info@citycareclinic.com" class="qitem">
+        <div class="qi-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-envelope"></i></div>
+        <div><div class="qi-lbl">Email Us</div><div class="qi-val">info@citycareclinic.com</div><div class="qi-sub">Reply within 2 hours</div></div>
+      </a>
+      <a href="https://wa.me/555123456" class="qitem">
+        <div class="qi-ic" style="background:rgba(37,211,102,.1);color:#25D366"><i class="fab fa-whatsapp"></i></div>
+        <div><div class="qi-lbl">WhatsApp</div><div class="qi-val">+1 (555) 123-4567</div><div class="qi-sub">Chat instantly</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT MAIN -->
+<section class="contact-sec">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT: INFO -->
+      <div class="rvl">
+        <div class="ci-head">
+          <div class="slabel">Reach Us</div>
+          <h2>Let's Start a <span class="grad-text">Conversation</span></h2>
+          <p>Have a question about a service, need to confirm an appointment, or just want to know more about what we offer? We'd love to hear from you — and we'll respond fast.</p>
+        </div>
+
+        <div class="resp-badge"><i class="fas fa-circle"></i> Average response time: under 2 hours</div>
+
+        <div class="ci-cards">
+          <a href="https://maps.google.com" class="ci-card" style="text-decoration:none;color:var(--t)">
+            <div class="cic-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="cic-lbl">Our Location</div><div class="cic-val">123 Medical Avenue, City Center<br>Healthcare District 45000</div></div>
+          </a>
+          <a href="tel:+15551234567" class="ci-card" style="text-decoration:none;color:var(--t)">
+            <div class="cic-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-phone-alt"></i></div>
+            <div><div class="cic-lbl">Phone Numbers</div><div class="cic-val">Main: +1 (555) 123-4567<br>Emergency: +1 (555) 987-6543<br>Fax: +1 (555) 234-5678</div></div>
+          </a>
+          <a href="mailto:info@citycareclinic.com" class="ci-card" style="text-decoration:none;color:var(--t)">
+            <div class="cic-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-envelope"></i></div>
+            <div><div class="cic-lbl">Email Addresses</div><div class="cic-val">info@citycareclinic.com<br>support@citycareclinic.com<br>appointments@citycareclinic.com</div></div>
+          </a>
+        </div>
+
+        <!-- Hours -->
+        <div class="hours-card">
+          <div class="hours-head"><i class="fas fa-clock"></i> Working Hours <span class="open-badge" id="openBadge"><span class="pdot" style="margin:0"></span> Open Now</span></div>
+          <div class="hours-rows">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time"><span class="hdot" style="background:var(--green)"></span>8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time"><span class="hdot" style="background:var(--gold)"></span>10:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time"><span class="hdot" style="background:var(--gold)"></span>10:00 AM – 4:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Emergency</span><span class="hours-time"><span class="hdot" style="background:var(--red);animation:live 1.5s infinite"></span>24 / 7</span></div>
+          </div>
+        </div>
+
+        <!-- Socials -->
+        <div style="margin-bottom:6px;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px">Follow Us</div>
+        <div class="soc-row">
+          <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/555123456" class="soc-btn" style="border-color:rgba(37,211,102,.2);color:#25D366"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="rvr">
+        <div class="cf-wrap">
+          <div class="cf-title">Send Us a Message</div>
+          <div class="cf-sub">Fill out the form and a member of our team will get back to you within 2 hours during working hours.</div>
+          <form id="ctForm" onsubmit="handleForm(event)">
+            <div class="fg">
+              <div class="ff"><label class="flbl">First Name</label><input type="text" class="finp" placeholder="John" required></div>
+              <div class="ff"><label class="flbl">Last Name</label><input type="text" class="finp" placeholder="Doe" required></div>
+              <div class="ff"><label class="flbl">Email Address</label><input type="email" class="finp" placeholder="john@email.com" required></div>
+              <div class="ff"><label class="flbl">Phone Number</label><input type="tel" class="finp" placeholder="+1 (555) 000-0000"></div>
+              <div class="ff"><label class="flbl">Subject</label><input type="text" class="finp" placeholder="How can we help?" required></div>
+              <div class="ff"><label class="flbl">Category</label>
+                <select class="finp">
+                  <option value="">Select a category</option>
+                  <option>Appointment Query</option>
+                  <option>Service Inquiry</option>
+                  <option>Billing Question</option>
+                  <option>Feedback</option>
+                  <option>Emergency</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="ff full"><label class="flbl">Your Message</label><textarea class="finp" placeholder="Tell us more about your inquiry…" required></textarea></div>
+              <div class="cf-check">
+                <input type="checkbox" id="privChk" required>
+                <label for="privChk">I agree to the <a href="#">Privacy Policy</a> and consent to CityCare storing my submitted information to respond to my inquiry.</label>
+              </div>
+              <button type="submit" class="btn btn-p fsub" id="fsubBtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-sec">
+  <div class="container">
+    <div class="section-hd rv" style="margin-bottom:36px">
+      <div class="slabel">Find Us</div>
+      <h2 class="stitle">Visit <span class="grad-text">CityCare Clinic</span></h2>
+      <p class="ssub">We're centrally located in the Healthcare District — easy to reach by car, bus, or metro.</p>
+    </div>
+    <div class="map-wrap rv">
+      <div class="map-overlay-card">
+        <div class="moc-title"><i class="fas fa-map-marker-alt"></i> CityCare Clinic</div>
+        <div class="moc-addr">123 Medical Avenue<br>City Center<br>Healthcare District 45000</div>
+        <a href="https://maps.google.com" class="moc-dir">Get Directions <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019134039099!2d-122.41941592346047!3d37.77492997179044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064b1e856a5%3A0x3bc56fa31de29b6a!2sMedical%20Center!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- DEPT CONTACTS -->
+<section class="dept-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Departments</div>
+      <h2 class="stitle">Contact a Specific <span class="grad-text">Department</span></h2>
+      <p class="ssub">Reach the right team directly for faster, more personalised assistance.</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card rv">
+        <div class="dept-ic" style="background:rgba(255,82,82,.1);color:var(--red)"><i class="fas fa-heart"></i></div>
+        <div><h4>Cardiology</h4><p>Dr. Sarah Johnson's team</p><div class="dept-phone" style="color:var(--red)"><i class="fas fa-phone"></i>ext. 201</div></div>
+      </div>
+      <div class="dept-card rv d1">
+        <div class="dept-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-spa"></i></div>
+        <div><h4>Dermatology</h4><p>Dr. Michael Chen's team</p><div class="dept-phone" style="color:var(--purple)"><i class="fas fa-phone"></i>ext. 202</div></div>
+      </div>
+      <div class="dept-card rv d2">
+        <div class="dept-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-user-md"></i></div>
+        <div><h4>General Medicine</h4><p>Dr. Amelia Brown's team</p><div class="dept-phone" style="color:var(--green)"><i class="fas fa-phone"></i>ext. 203</div></div>
+      </div>
+      <div class="dept-card rv d3">
+        <div class="dept-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-tooth"></i></div>
+        <div><h4>Dental Care</h4><p>Dr. James Wilson's team</p><div class="dept-phone" style="color:var(--teal)"><i class="fas fa-phone"></i>ext. 204</div></div>
+      </div>
+      <div class="dept-card rv d4">
+        <div class="dept-ic" style="background:rgba(255,215,0,.1);color:var(--gold)"><i class="fas fa-eye"></i></div>
+        <div><h4>Eye Care</h4><p>Ophthalmology department</p><div class="dept-phone" style="color:var(--gold)"><i class="fas fa-phone"></i>ext. 205</div></div>
+      </div>
+      <div class="dept-card rv d5">
+        <div class="dept-ic" style="background:rgba(255,140,0,.1);color:#FF8C00"><i class="fas fa-microscope"></i></div>
+        <div><h4>Laboratory</h4><p>Diagnostics & imaging</p><div class="dept-phone" style="color:#FF8C00"><i class="fas fa-phone"></i>ext. 206</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Common Questions</div>
+      <h2 class="stitle">Frequently Asked <span class="grad-text">Questions</span></h2>
+      <p class="ssub">Quick answers to the things we hear most often — before you even need to pick up the phone.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item rv"><div class="faq-q" onclick="tFaq(this)">How do I book an appointment?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Book online through our appointment page, call +1 (555) 123-4567, or visit us in person. Online booking is fastest and lets you choose your preferred doctor and time slot instantly.</div></div></div>
+      <div class="faq-item rv d1"><div class="faq-q" onclick="tFaq(this)">Which insurance plans do you accept?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">We accept BlueCross, Aetna, Cigna, United Health, Humana, and Medicare among others. Contact us with your plan details for a quick coverage verification before your visit.</div></div></div>
+      <div class="faq-item rv d2"><div class="faq-q" onclick="tFaq(this)">Is 24/7 emergency care available?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. Call our emergency line +1 (555) 987-6543 at any time. Our emergency team is on standby 24 hours a day, 7 days a week, with sub-5-minute response times for critical cases.</div></div></div>
+      <div class="faq-item rv d3"><div class="faq-q" onclick="tFaq(this)">What should I bring for my appointment?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Please bring a valid photo ID, your insurance card, any recent test results or medical records relevant to your visit, and a list of current medications if applicable.</div></div></div>
+      <div class="faq-item rv d4"><div class="faq-q" onclick="tFaq(this)">Can I reschedule or cancel my appointment?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. We ask for at least 24 hours' notice so we can offer the slot to another patient. Call us or use the link in your confirmation email. Late cancellations under 24 hours may incur a small fee.</div></div></div>
+      <div class="faq-item rv d5"><div class="faq-q" onclick="tFaq(this)">Do you offer home visit or telemedicine services?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes to both. Telemedicine video consultations are available 7 days a week via our digital portal — book just like a normal appointment. Home visits are available for eligible cases; contact us to enquire.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="container">
+    <div class="cta-card rv">
+      <div class="slabel" style="justify-content:center">Don't Wait</div>
+      <h2 class="stitle">Ready to Take the <span class="grad-text">Next Step?</span></h2>
+      <p class="ssub" style="margin:0 auto">Book your appointment in under 2 minutes — or call us now. Our team is ready for you.</p>
+      <div class="cta-acts">
+        <a href="appointment.html" class="btn btn-p btn-lg"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+        <a href="tel:+15551234567" class="btn btn-o btn-lg"><i class="fas fa-phone-alt"></i> Call +1 (555) 123-4567</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="logo" style="margin-bottom:14px"><div class="logo-ic"><i class="fas fa-heartbeat"></i></div><span>CityCare</span></div>
+        <p>Your trusted healthcare partner for premium medical services and compassionate care. Committed to excellence since 2012.</p>
+        <div class="ft-socs">
+          <a href="#" class="ft-soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/555123456" class="ft-soc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Quick Links</h5><div class="ft-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="doctors.html">Doctors</a><a href="appointment.html">Book Appointment</a><a href="contact.html">Contact</a></div></div>
+      <div class="ft-col"><h5>Our Services</h5><div class="ft-links"><a href="services.html">Dental Care</a><a href="services.html">Skin Care</a><a href="services.html">General Medicine</a><a href="services.html">Cardiology</a><a href="services.html">Eye Care</a><a href="services.html">Laboratory</a></div></div>
+      <div class="ft-col"><h5>Newsletter</h5><p style="font-size:13px;color:var(--t2);line-height:1.65">Health tips and updates from our team.</p><div class="nform"><input type="email" class="ninp" placeholder="Your email" id="nemail"><button class="nbtn" onclick="doSub()"><i class="fas fa-arrow-right"></i></button></div></div>
+    </div>
+    <div class="ft-bot"><p>© 2025 CityCare Clinic. All Rights Reserved.</p><div class="ft-bot-lnks"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/555123456" class="wa-fab"><i class="fab fa-whatsapp"></i></a>
+<button class="stbtn" id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Hamburger
+const hburg=document.getElementById('hburg'),nl=document.getElementById('navLinks');
+hburg.addEventListener('click',()=>{
+  const o=nl.classList.toggle('open');
+  const [s0,s1,s2]=hburg.querySelectorAll('span');
+  s0.style.transform=o?'rotate(45deg) translate(5px,5px)':'';
+  s1.style.opacity=o?'0':'1';
+  s2.style.transform=o?'rotate(-45deg) translate(5px,-5px)':'';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))nl.classList.remove('open')});
+
+// Scroll top
+window.addEventListener('scroll',()=>document.getElementById('stbtn').classList.toggle('vis',scrollY>400));
+
+// Reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.1,rootMargin:'0px 0px -55px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// Open/Closed badge
+(function(){
+  const now=new Date(),h=now.getHours(),d=now.getDay();
+  const badge=document.getElementById('openBadge');
+  let open=false;
+  if(d>=1&&d<=5&&h>=8&&h<20)open=true;
+  else if((d===6||d===0)&&h>=10&&h<(d===6?18:16))open=true;
+  if(!open){badge.style.background='rgba(255,82,82,.1)';badge.style.borderColor='rgba(255,82,82,.2)';badge.style.color='var(--red)';badge.innerHTML='<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px"></span>Closed Now';}
+})();
+
+// FAQ accordion
+function tFaq(el){
+  const item=el.parentElement,was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+
+// Contact form
+function handleForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('fsubBtn'),orig=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Sending…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-check"></i> Message Sent!';
+    btn.classList.add('success');
+    setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;btn.classList.remove('success');e.target.reset();},3500);
+  },1800);
+}
+
+// Newsletter
+function doSub(){
+  const inp=document.getElementById('nemail');
+  if(!inp.value.includes('@'))return;
+  inp.style.borderColor='rgba(0,230,118,.5)';inp.value='Subscribed! ✓';
+  setTimeout(()=>{inp.style.borderColor='';inp.value='';},3200);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Our Services — CityCare Clinic</title>
+<meta name="description" content="Explore CityCare Clinic's full range of medical services — dental, cardiology, dermatology, eye care, general medicine, and laboratory diagnostics.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050D22;--bg2:#091228;--bg3:#0D1A36;--bg4:#111E3C;
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.07);
+  --teal:#00D4FF;--purple:#9F67FF;--green:#00E676;--gold:#FFD700;--red:#FF5252;--orange:#FF8C00;
+  --t:#fff;--t2:rgba(255,255,255,0.72);--t3:rgba(255,255,255,0.42);
+  --border:rgba(255,255,255,0.08);--border2:rgba(0,212,255,0.3);
+  --grad:linear-gradient(135deg,#00D4FF,#9F67FF);
+  --shadow:0 8px 40px rgba(0,0,0,0.45);
+  --r:14px;--rl:22px;--rx:28px;
+  --ease:all 0.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block}
+.container{max-width:1220px;margin:0 auto;padding:0 40px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:var(--ease);border:none;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s ease}
+.btn:hover::after{left:100%}
+.btn-p{background:var(--grad);color:#050D22;box-shadow:0 10px 28px rgba(0,212,255,.28)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,212,255,.42)}
+.btn-o{background:transparent;color:var(--t);border:1.5px solid rgba(255,255,255,.18)}
+.btn-o:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.btn i{transition:transform .3s}.btn:hover i{transform:translateX(4px)}
+.btn-lg{padding:18px 44px;font-size:17px}
+
+/* SECTION TYPE */
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.slabel::before{content:'';width:20px;height:2px;background:var(--teal);display:block}
+.stitle{font-family:'Sora',sans-serif;font-size:clamp(28px,3.8vw,50px);font-weight:800;line-height:1.13;margin-bottom:18px}
+.ssub{font-size:17px;color:var(--t2);line-height:1.75;max-width:600px}
+.section-hd{text-align:center;margin-bottom:68px}
+.section-hd .ssub{margin:0 auto}
+
+/* EMERGENCY BAR */
+.ebar{background:linear-gradient(90deg,rgba(255,82,82,.12),rgba(255,82,82,.06),rgba(255,82,82,.12));border-bottom:1px solid rgba(255,82,82,.18);padding:7px 0;text-align:center;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);position:sticky;top:0;z-index:1001}
+.pdot{display:inline-block;width:7px;height:7px;background:#FF5252;border-radius:50%;margin-right:8px;vertical-align:middle;animation:live 1.5s ease-in-out infinite}
+.ebar a{color:#FF5252;font-weight:700;margin-left:8px}
+@keyframes live{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.7)}50%{box-shadow:0 0 0 8px rgba(255,82,82,0)}}
+
+/* NAVBAR */
+.nav{background:rgba(5,13,34,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);height:70px;display:flex;align-items:center;position:sticky;top:36px;z-index:1000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:0 auto;padding:0 40px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:21px;font-weight:800}
+.logo-ic{width:36px;height:36px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#050D22}
+.logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-link{font-size:14px;font-weight:600;color:var(--t2);transition:color .3s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav-link:hover,.nav-link.active{color:var(--t)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hburg span{display:block;width:22px;height:2px;background:var(--t);border-radius:2px;transition:var(--ease)}
+
+/* PAGE HERO */
+.phero{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 40px 80px}
+.phero-bg{position:absolute;inset:0}
+.phero-img{width:100%;height:100%;object-fit:cover;opacity:.15}
+.phero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,34,.5) 0%,rgba(5,13,34,.95) 100%)}
+.phero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 0,black,transparent)}
+.phero-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.1),transparent 70%);top:0;left:50%;transform:translateX(-50%);pointer-events:none}
+.phero-content{position:relative;z-index:10;text-align:center;max-width:780px}
+.phero-breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--t3);margin-bottom:20px;font-weight:600;letter-spacing:.5px}
+.phero-breadcrumb a{color:var(--teal);transition:opacity .3s}
+.phero-breadcrumb i{font-size:8px}
+.phero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,5.5vw,66px);font-weight:900;line-height:1.1;margin-bottom:18px}
+.phero p{font-size:18px;color:var(--t2);line-height:1.72;max-width:560px;margin:0 auto 36px}
+.phero-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.phc{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:7px 15px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+
+/* SERVICE FILTER TABS */
+.filter-sec{padding:52px 0 0}
+.filter-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.ftab{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;transition:var(--ease);border:1.5px solid var(--border);background:var(--card);color:var(--t2)}
+.ftab i{font-size:13px;transition:var(--ease)}
+.ftab:hover{border-color:rgba(0,212,255,.3);color:var(--teal);background:rgba(0,212,255,.06)}
+.ftab.active{background:var(--grad);border-color:transparent;color:#050D22;box-shadow:0 8px 24px rgba(0,212,255,.28)}
+.ftab.active i{color:#050D22}
+
+/* SERVICES GRID */
+.svc-sec{padding:0 0 112px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* SERVICE CARD — expanded design */
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);overflow:hidden;transition:var(--ease);cursor:pointer;position:relative;display:flex;flex-direction:column}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .4s ease;border-radius:0}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.svc-banner{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden;flex-shrink:0}
+.svc-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.07),transparent 70%)}
+.svc-banner i{position:relative;z-index:1;transition:transform .45s cubic-bezier(.175,.885,.32,1.275)}
+.svc-card:hover .svc-banner i{transform:scale(1.18) rotate(-8deg)}
+.svc-body{padding:28px 28px 24px;flex:1;display:flex;flex-direction:column}
+.svc-body h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.svc-body>p{font-size:14px;color:var(--t2);line-height:1.72;margin-bottom:22px}
+.svc-features{margin-bottom:22px;flex:1}
+.svc-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t2);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);transition:color .3s}
+.svc-features li:last-child{border-bottom:none}
+.svc-features li i{font-size:11px;flex-shrink:0;transition:transform .3s}
+.svc-card:hover .svc-features li{color:var(--t)}
+.svc-card:hover .svc-features li i{transform:translateX(3px)}
+.svc-foot{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-top:1px solid var(--border);background:rgba(255,255,255,.02)}
+.svc-price{font-size:12px;color:var(--t3);font-weight:600}
+.svc-price span{font-size:16px;font-weight:900;font-family:'Sora',sans-serif;color:var(--t);margin-left:4px}
+.svc-cta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;transition:gap .3s}
+.svc-card:hover .svc-cta{gap:10px}
+
+/* DENTAL */
+.svc-card.dental::before{background:linear-gradient(90deg,#00D4FF,#0099BB)}
+.svc-card.dental .svc-banner{background:linear-gradient(135deg,rgba(0,212,255,.14),rgba(0,212,255,.04));color:var(--teal)}
+.svc-card.dental .svc-features li i,.svc-card.dental .svc-cta{color:var(--teal)}
+/* SKIN */
+.svc-card.skin::before{background:linear-gradient(90deg,#9F67FF,#7C3AED)}
+.svc-card.skin .svc-banner{background:linear-gradient(135deg,rgba(159,103,255,.14),rgba(159,103,255,.04));color:var(--purple)}
+.svc-card.skin .svc-features li i,.svc-card.skin .svc-cta{color:var(--purple)}
+/* GENERAL */
+.svc-card.general::before{background:linear-gradient(90deg,#00E676,#00B050)}
+.svc-card.general .svc-banner{background:linear-gradient(135deg,rgba(0,230,118,.14),rgba(0,230,118,.04));color:var(--green)}
+.svc-card.general .svc-features li i,.svc-card.general .svc-cta{color:var(--green)}
+/* CARDIO */
+.svc-card.cardio::before{background:linear-gradient(90deg,#FF5252,#CC2200)}
+.svc-card.cardio .svc-banner{background:linear-gradient(135deg,rgba(255,82,82,.14),rgba(255,82,82,.04));color:var(--red)}
+.svc-card.cardio .svc-features li i,.svc-card.cardio .svc-cta{color:var(--red)}
+/* EYE */
+.svc-card.eye::before{background:linear-gradient(90deg,#FFD700,#FFA000)}
+.svc-card.eye .svc-banner{background:linear-gradient(135deg,rgba(255,215,0,.14),rgba(255,215,0,.04));color:var(--gold)}
+.svc-card.eye .svc-features li i,.svc-card.eye .svc-cta{color:var(--gold)}
+/* LAB */
+.svc-card.lab::before{background:linear-gradient(90deg,#FF8C00,#E06000)}
+.svc-card.lab .svc-banner{background:linear-gradient(135deg,rgba(255,140,0,.14),rgba(255,140,0,.04));color:var(--orange)}
+.svc-card.lab .svc-features li i,.svc-card.lab .svc-cta{color:var(--orange)}
+
+/* PROCESS STRIP */
+.proc-strip{padding:80px 0;background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(159,103,255,.03));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.proc-grid::after{content:'';position:absolute;top:30px;left:12%;width:76%;height:1.5px;background:linear-gradient(90deg,var(--teal),var(--purple));opacity:.2;z-index:0}
+.pstep{text-align:center;padding:0 16px;z-index:1;position:relative}
+.pnum{width:60px;height:60px;background:var(--bg3);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;transition:var(--ease)}
+.pnum-in{width:44px;height:44px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:17px;font-weight:900;color:#050D22}
+.pstep:hover .pnum{border-color:var(--teal);box-shadow:0 0 0 8px rgba(0,212,255,.07)}
+.pstep-ic{font-size:18px;color:var(--teal);margin-bottom:12px}
+.pstep h4{font-size:15px;font-weight:800;margin-bottom:7px}
+.pstep p{font-size:13px;color:var(--t2);line-height:1.65}
+
+/* WHY US */
+.why-sec{padding:112px 0}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:36px 32px;display:flex;align-items:flex-start;gap:22px;transition:var(--ease);position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);transform:scaleY(0);transition:transform .4s ease;transform-origin:top;border-radius:0}
+.why-card:hover::before{transform:scaleY(1)}
+.why-card:hover{background:var(--card2);border-color:rgba(0,212,255,.18);transform:translateY(-5px);box-shadow:var(--shadow)}
+.why-ic{width:58px;height:58px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .35s}
+.why-card:hover .why-ic{transform:rotate(-8deg) scale(1.1)}
+.why-card h4{font-size:18px;font-weight:800;margin-bottom:8px}
+.why-card p{font-size:14px;color:var(--t2);line-height:1.75}
+
+/* PRICING TEASER */
+.pricing-sec{padding:112px 0;background:linear-gradient(180deg,transparent,rgba(159,103,255,.03),transparent)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:44px 34px;text-align:center;transition:var(--ease);position:relative;overflow:hidden}
+.price-card.featured{background:linear-gradient(135deg,rgba(0,212,255,.09),rgba(159,103,255,.07));border-color:rgba(0,212,255,.25);transform:translateY(-12px);box-shadow:0 28px 60px rgba(0,0,0,.32),0 0 40px rgba(0,212,255,.1)}
+.price-card:not(.featured):hover{transform:translateY(-8px);background:var(--card2);border-color:rgba(0,212,255,.15);box-shadow:var(--shadow)}
+.pfeat-badge{position:absolute;top:18px;right:18px;background:var(--grad);color:#050D22;font-size:10px;font-weight:900;padding:4px 12px;border-radius:50px;letter-spacing:.5px}
+.price-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 22px;transition:transform .35s}
+.price-card:hover .price-icon{transform:scale(1.1) rotate(-5deg)}
+.price-card h4{font-size:20px;font-weight:800;margin-bottom:6px}
+.price-card .price-range{font-size:13px;color:var(--t3);margin-bottom:18px}
+.price-amount{font-family:'Sora',sans-serif;font-size:42px;font-weight:900;margin-bottom:6px;line-height:1}
+.price-amount sup{font-size:20px;vertical-align:super}
+.price-note{font-size:12px;color:var(--t3);margin-bottom:24px}
+.price-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;text-align:left}
+.price-list li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--t2)}
+.price-list li i{font-size:11px;color:var(--green);flex-shrink:0}
+
+/* TESTIMONIAL STRIP */
+.tstrip-sec{padding:80px 0;background:linear-gradient(135deg,rgba(0,212,255,.04),rgba(159,103,255,.03));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tstrip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tstrip-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);padding:28px 26px;transition:var(--ease)}
+.tstrip-card:hover{border-color:rgba(159,103,255,.22);transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.tstrip-q{font-size:32px;color:var(--purple);font-family:Georgia,serif;margin-bottom:10px;line-height:1}
+.tstrip-txt{font-size:13px;color:var(--t2);line-height:1.78;font-style:italic;margin-bottom:16px}
+.tstrip-stars{display:flex;gap:3px;color:var(--gold);font-size:11px;margin-bottom:14px}
+.tstrip-auth{display:flex;align-items:center;gap:11px}
+.tstrip-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#050D22;flex-shrink:0}
+.tstrip-name{font-size:13px;font-weight:800}
+.tstrip-svc{font-size:11px;color:var(--t3)}
+
+/* FAQ */
+.faq-sec{padding:112px 0}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:980px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--ease)}
+.faq-item.open{border-color:rgba(0,212,255,.2);background:var(--card2)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;cursor:pointer;gap:14px;font-size:14px;font-weight:700;user-select:none}
+.faq-q i{font-size:13px;color:var(--teal);flex-shrink:0;transition:transform .35s}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease,padding .3s}
+.faq-a-inner{padding:0 22px 20px;font-size:13px;color:var(--t2);line-height:1.75}
+.faq-item.open .faq-a{max-height:200px}
+
+/* CTA */
+.cta-sec{padding:90px 0}
+.cta-card{background:linear-gradient(135deg,rgba(0,212,255,.11),rgba(159,103,255,.08));border:1px solid rgba(0,212,255,.18);border-radius:var(--rx);padding:80px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,.07),transparent 70%);pointer-events:none}
+.cta-card::after{content:'';position:absolute;top:-1px;left:10%;right:10%;height:2px;background:var(--grad);border-radius:0 0 4px 4px}
+.cta-card>*{position:relative;z-index:1}
+.cta-acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.cta-ph{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--teal)}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:72px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-brand p{font-size:13px;color:var(--t2);line-height:1.72;margin:14px 0 22px}
+.ft-socs{display:flex;gap:9px}
+.ft-soc{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--t2);transition:var(--ease)}
+.ft-soc:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.28);color:var(--teal);transform:translateY(-3px)}
+.ft-col h5{font-size:13px;font-weight:700;margin-bottom:18px}
+.ft-links{display:flex;flex-direction:column;gap:9px}
+.ft-links a{font-size:13px;color:var(--t2);transition:var(--ease)}
+.ft-links a:hover{color:var(--teal);padding-left:5px}
+.ninp{flex:1;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--t);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:var(--ease)}
+.ninp::placeholder{color:var(--t3)}
+.ninp:focus{border-color:rgba(0,212,255,.35)}
+.nform{display:flex;gap:7px;margin-top:14px}
+.nbtn{width:42px;height:42px;background:var(--grad);border:none;border-radius:9px;color:#050D22;font-size:15px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nbtn:hover{transform:translateY(-2px)}
+.ft-bot{border-top:1px solid var(--border);padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-bot p{font-size:12px;color:var(--t3)}
+.ft-bot-lnks{display:flex;gap:22px}
+.ft-bot-lnks a{font-size:12px;color:var(--t3);transition:color .3s}
+.ft-bot-lnks a:hover{color:var(--teal)}
+
+/* FLOATS */
+.wa-fab{position:fixed;bottom:30px;right:30px;width:58px;height:58px;background:linear-gradient(135deg,#25D366,#20BA58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 8px 28px rgba(37,211,102,.38);z-index:500;transition:var(--ease)}
+.wa-fab:hover{transform:scale(1.1) translateY(-4px)}
+.stbtn{position:fixed;bottom:100px;right:30px;width:42px;height:42px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--teal);z-index:500;cursor:pointer;transition:var(--ease);opacity:0;visibility:hidden}
+.stbtn.vis{opacity:1;visibility:visible}
+.stbtn:hover{background:rgba(0,212,255,.1);transform:translateY(-3px)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis,.rvl.vis,.rvr.vis{opacity:1;transform:translate(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+@media(max-width:1080px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  .price-card.featured{transform:none}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:900px){
+  .why-grid{grid-template-columns:1fr}
+  .tstrip-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:repeat(2,1fr);gap:36px}
+  .proc-grid::after{display:none}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:106px;left:0;right:0;background:rgba(5,13,34,.97);backdrop-filter:blur(22px);padding:18px 36px 36px;border-bottom:1px solid var(--border);z-index:999}
+  .nav-links.open .nav-link{padding:11px 0;border-bottom:1px solid var(--border);font-size:16px}
+  .hburg{display:flex}
+  .container{padding:0 20px}
+  .nav-in{padding:0 20px}
+  .svc-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .cta-card{padding:44px 22px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bot{flex-direction:column;text-align:center}
+  .proc-grid{grid-template-columns:1fr}
+  .phero-chips{gap:8px}
+}
+@media(max-width:480px){
+  .filter-tabs{gap:7px}
+  .ftab{padding:8px 14px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <span class="pdot"></span><strong>24/7 Emergency Services Active</strong> — Immediate care:
+  <a href="tel:+15559876543">+1 (555) 987-6543</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-ic"><i class="fas fa-heartbeat"></i></div>
+      <span>CityCare</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="services.html" class="nav-link active">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+      <li><a href="appointment.html" class="nav-link">Appointment</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="appointment.html" class="btn btn-p nav-cta"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    <div class="hburg" id="hburg"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero-bg">
+    <img src="images/gallery-1.jpg" alt="CityCare Services" class="phero-img">
+    <div class="phero-ov"></div><div class="phero-grid"></div><div class="phero-glow"></div>
+  </div>
+  <div class="phero-content">
+    <div class="phero-breadcrumb">
+      <a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Services</span>
+    </div>
+    <h1>Our <span class="grad-text">Medical Services</span></h1>
+    <p>Comprehensive, specialised care across six departments — delivered by board-certified doctors with cutting-edge technology.</p>
+    <div class="phero-chips">
+      <div class="phc" style="color:var(--teal);border-color:rgba(0,212,255,.2)"><i class="fas fa-clock"></i> 24/7 Available</div>
+      <div class="phc" style="color:var(--green);border-color:rgba(0,230,118,.2)"><i class="fas fa-user-md"></i> 24 Specialists</div>
+      <div class="phc" style="color:var(--gold);border-color:rgba(255,215,0,.2)"><i class="fas fa-star"></i> 98% Success Rate</div>
+      <div class="phc" style="color:var(--purple);border-color:rgba(159,103,255,.2)"><i class="fas fa-shield-alt"></i> ISO Certified</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER + SERVICE CARDS -->
+<section class="filter-sec">
+  <div class="container">
+    <div class="filter-tabs" id="filterTabs">
+      <div class="ftab active" data-filter="all"><i class="fas fa-th"></i> All Services</div>
+      <div class="ftab" data-filter="dental"><i class="fas fa-tooth"></i> Dental</div>
+      <div class="ftab" data-filter="skin"><i class="fas fa-spa"></i> Skin Care</div>
+      <div class="ftab" data-filter="general"><i class="fas fa-user-md"></i> General</div>
+      <div class="ftab" data-filter="cardio"><i class="fas fa-heart"></i> Cardiology</div>
+      <div class="ftab" data-filter="eye"><i class="fas fa-eye"></i> Eye Care</div>
+      <div class="ftab" data-filter="lab"><i class="fas fa-microscope"></i> Laboratory</div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-sec">
+  <div class="container">
+    <div class="svc-grid" id="svcGrid">
+
+      <!-- DENTAL -->
+      <div class="svc-card dental rv" data-cat="dental">
+        <div class="svc-banner"><i class="fas fa-tooth"></i></div>
+        <div class="svc-body">
+          <h3>Dental Care</h3>
+          <p>Advanced dental treatments and cosmetic solutions for a healthy, confident smile. Led by Dr. James Wilson, specialist in oral surgery and implants.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> Root Canal Treatment</li>
+            <li><i class="fas fa-check"></i> Teeth Whitening & Polishing</li>
+            <li><i class="fas fa-check"></i> Orthodontics & Clear Aligners</li>
+            <li><i class="fas fa-check"></i> Dental Implants & Crowns</li>
+            <li><i class="fas fa-check"></i> Cosmetic & Restorative Dentistry</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$80</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--teal)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- SKIN -->
+      <div class="svc-card skin rv d1" data-cat="skin">
+        <div class="svc-banner"><i class="fas fa-spa"></i></div>
+        <div class="svc-body">
+          <h3>Skin Care</h3>
+          <p>Expert dermatology and aesthetic treatments to rejuvenate and protect your skin. Dr. Michael Chen brings 12 years of cosmetic and medical dermatology.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> Acne & Scar Treatment</li>
+            <li><i class="fas fa-check"></i> Chemical Peels & Microdermabrasion</li>
+            <li><i class="fas fa-check"></i> Laser Therapy & IPL</li>
+            <li><i class="fas fa-check"></i> Anti-Aging & Filler Treatments</li>
+            <li><i class="fas fa-check"></i> Skin Rejuvenation & Brightening</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$95</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--purple)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- GENERAL -->
+      <div class="svc-card general rv d2" data-cat="general">
+        <div class="svc-banner"><i class="fas fa-user-md"></i></div>
+        <div class="svc-body">
+          <h3>General Physician</h3>
+          <p>Comprehensive primary care and preventive medicine for the whole family. Dr. Amelia Brown provides thorough, attentive consultations with a holistic approach.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> Full Body Health Check-Ups</li>
+            <li><i class="fas fa-check"></i> Disease Diagnosis & Treatment</li>
+            <li><i class="fas fa-check"></i> Preventive Medicine & Vaccines</li>
+            <li><i class="fas fa-check"></i> Chronic Condition Management</li>
+            <li><i class="fas fa-check"></i> Health Counseling & Guidance</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$60</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--green)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- CARDIOLOGY -->
+      <div class="svc-card cardio rv" data-cat="cardio">
+        <div class="svc-banner"><i class="fas fa-heart"></i></div>
+        <div class="svc-body">
+          <h3>Cardiology</h3>
+          <p>Advanced heart care with cutting-edge diagnostics and expert treatment. Dr. Sarah Johnson, Harvard-trained cardiologist with 15+ years of cardiac excellence.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> ECG & Holter Monitoring</li>
+            <li><i class="fas fa-check"></i> Stress Testing & Echocardiography</li>
+            <li><i class="fas fa-check"></i> Hypertension Management</li>
+            <li><i class="fas fa-check"></i> Cardiac Risk Assessment</li>
+            <li><i class="fas fa-check"></i> Cardiac Rehabilitation Programme</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$120</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--red)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- EYE -->
+      <div class="svc-card eye rv d1" data-cat="eye">
+        <div class="svc-banner"><i class="fas fa-eye"></i></div>
+        <div class="svc-body">
+          <h3>Eye Care</h3>
+          <p>Complete vision care from routine exams to advanced surgical procedures. Our ophthalmology department handles everything from prescriptions to LASIK surgery.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> Comprehensive Vision Testing</li>
+            <li><i class="fas fa-check"></i> LASIK & Refractive Surgery</li>
+            <li><i class="fas fa-check"></i> Cataract Diagnosis & Treatment</li>
+            <li><i class="fas fa-check"></i> Retinal Disorders & Glaucoma</li>
+            <li><i class="fas fa-check"></i> Prescription Glasses & Contacts</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$75</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--gold)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- LAB -->
+      <div class="svc-card lab rv d2" data-cat="lab">
+        <div class="svc-banner"><i class="fas fa-microscope"></i></div>
+        <div class="svc-body">
+          <h3>Laboratory</h3>
+          <p>State-of-the-art diagnostic testing with fast, accurate results. Our accredited lab processes over 500 test types with same-day reporting on most panels.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-check"></i> Complete Blood Panel & CBC</li>
+            <li><i class="fas fa-check"></i> CT Scans & MRI Imaging</li>
+            <li><i class="fas fa-check"></i> Ultrasound Diagnostics</li>
+            <li><i class="fas fa-check"></i> X-Ray & Bone Densitometry</li>
+            <li><i class="fas fa-check"></i> Pathology & Biopsy Services</li>
+          </ul>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">From<span>$40</span></div>
+          <a href="appointment.html" class="svc-cta" style="color:var(--orange)">Book Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div><!-- /svc-grid -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="proc-strip">
+  <div class="container">
+    <div class="section-hd rv" style="margin-bottom:52px">
+      <div class="slabel">Simple Process</div>
+      <h2 class="stitle">From Booking to <span class="grad-text">Better Health</span></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="pstep rv"><div class="pnum"><div class="pnum-in">1</div></div><div class="pstep-ic"><i class="fas fa-calendar-plus"></i></div><h4>Choose a Service</h4><p>Browse our departments and select the specialist or service that fits your needs.</p></div>
+      <div class="pstep rv d1"><div class="pnum"><div class="pnum-in">2</div></div><div class="pstep-ic"><i class="fas fa-clock"></i></div><h4>Pick a Slot</h4><p>Choose your preferred date, time, and doctor from our live availability calendar.</p></div>
+      <div class="pstep rv d2"><div class="pnum"><div class="pnum-in">3</div></div><div class="pstep-ic"><i class="fas fa-hospital-user"></i></div><h4>Visit & Consult</h4><p>Arrive 10 minutes early for check-in. Your doctor will have your history ready.</p></div>
+      <div class="pstep rv d3"><div class="pnum"><div class="pnum-in">4</div></div><div class="pstep-ic"><i class="fas fa-notes-medical"></i></div><h4>Treatment & Follow-Up</h4><p>Receive your personalised care plan and follow-up support from our team.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="why-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Our Advantages</div>
+      <h2 class="stitle">Why Choose <span class="grad-text">CityCare Services?</span></h2>
+      <p class="ssub">We combine clinical excellence with genuine care — because how you feel during treatment matters as much as the outcome.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="why-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-graduation-cap"></i></div>
+        <div><h4>Board-Certified Specialists</h4><p>Every doctor holds advanced qualifications from world-leading institutions — Harvard, Stanford, Oxford, and UCLA — and maintains continuous professional development.</p></div>
+      </div>
+      <div class="why-card rv d1">
+        <div class="why-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-flask"></i></div>
+        <div><h4>Advanced Diagnostic Technology</h4><p>From AI-assisted imaging analysis to same-day lab results, our equipment is the same used at the world's top medical centres.</p></div>
+      </div>
+      <div class="why-card rv d2">
+        <div class="why-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-video"></i></div>
+        <div><h4>In-Person & Telemedicine</h4><p>Access any specialist from our clinic or via secure video consultation — same quality of care, wherever you are.</p></div>
+      </div>
+      <div class="why-card rv d3">
+        <div class="why-ic" style="background:rgba(255,215,0,.1);color:var(--gold)"><i class="fas fa-dollar-sign"></i></div>
+        <div><h4>Transparent, Affordable Pricing</h4><p>Clear, upfront pricing with no hidden fees. We accept most major insurance plans and offer flexible payment options for self-pay patients.</p></div>
+      </div>
+      <div class="why-card rv">
+        <div class="why-ic" style="background:rgba(255,82,82,.1);color:var(--red)"><i class="fas fa-clock"></i></div>
+        <div><h4>Same-Day & Emergency Appointments</h4><p>We keep slots reserved for urgent cases. Call us or book online and we'll get you seen the same day whenever possible.</p></div>
+      </div>
+      <div class="why-card rv d1">
+        <div class="why-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-leaf"></i></div>
+        <div><h4>Holistic Wellness Approach</h4><p>Beyond diagnosis and prescriptions, we provide nutritional guidance, mental health support, and preventive lifestyle programmes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Transparent Pricing</div>
+      <h2 class="stitle">Simple <span class="grad-text">Consultation Plans</span></h2>
+      <p class="ssub">No surprises, no hidden charges. Choose what fits you — or ask about our insurance coverage.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card rv">
+        <div class="price-icon" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-stethoscope"></i></div>
+        <h4>General Visit</h4>
+        <div class="price-range">Primary care & check-ups</div>
+        <div class="price-amount" style="color:var(--teal)"><sup>$</sup>60</div>
+        <div class="price-note">per consultation</div>
+        <ul class="price-list">
+          <li><i class="fas fa-check"></i> Full physical examination</li>
+          <li><i class="fas fa-check"></i> Basic health screening</li>
+          <li><i class="fas fa-check"></i> Prescription & referrals</li>
+          <li><i class="fas fa-check"></i> Digital health records</li>
+        </ul>
+        <a href="appointment.html" class="btn btn-o" style="width:100%;justify-content:center"><i class="fas fa-calendar-plus"></i> Book Now</a>
+      </div>
+      <div class="price-card featured rv d1">
+        <div class="pfeat-badge">Most Popular</div>
+        <div class="price-icon" style="background:rgba(0,212,255,.15);color:var(--teal)"><i class="fas fa-user-md"></i></div>
+        <h4>Specialist Visit</h4>
+        <div class="price-range">Cardiology, Derm, Dental, Eye</div>
+        <div class="price-amount"><sup>$</sup><span class="grad-text">95</span></div>
+        <div class="price-note">per specialist consultation</div>
+        <ul class="price-list">
+          <li><i class="fas fa-check"></i> Expert specialist consultation</li>
+          <li><i class="fas fa-check"></i> Targeted diagnostic assessment</li>
+          <li><i class="fas fa-check"></i> Personalised treatment plan</li>
+          <li><i class="fas fa-check"></i> Follow-up support included</li>
+        </ul>
+        <a href="appointment.html" class="btn btn-p" style="width:100%;justify-content:center"><i class="fas fa-calendar-plus"></i> Book Now</a>
+      </div>
+      <div class="price-card rv d2">
+        <div class="price-icon" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-shield-alt"></i></div>
+        <h4>Wellness Package</h4>
+        <div class="price-range">Annual comprehensive plan</div>
+        <div class="price-amount" style="color:var(--purple)"><sup>$</sup>299</div>
+        <div class="price-note">per year (save 40%+)</div>
+        <ul class="price-list">
+          <li><i class="fas fa-check"></i> 4 specialist visits included</li>
+          <li><i class="fas fa-check"></i> Full lab panel annually</li>
+          <li><i class="fas fa-check"></i> Priority booking & no wait</li>
+          <li><i class="fas fa-check"></i> Telemedicine access 24/7</li>
+        </ul>
+        <a href="appointment.html" class="btn btn-o" style="width:100%;justify-content:center;border-color:rgba(159,103,255,.3);color:var(--purple)"><i class="fas fa-calendar-plus"></i> Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS STRIP -->
+<section class="tstrip-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Patient Feedback</div>
+      <h2 class="stitle">What Patients Say About <span class="grad-text">Our Services</span></h2>
+    </div>
+    <div class="tstrip-grid">
+      <div class="tstrip-card rv">
+        <div class="tstrip-q">"</div>
+        <p class="tstrip-txt">Dr. Johnson caught a heart condition two other clinics missed. The cardiology team was thorough, warm, and incredibly professional. I genuinely feel safe here.</p>
+        <div class="tstrip-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="tstrip-auth"><div class="tstrip-av" style="background:linear-gradient(135deg,#00D4FF,#0099BB)">E</div><div><div class="tstrip-name">Emma Davis</div><div class="tstrip-svc">Cardiology Patient</div></div></div>
+      </div>
+      <div class="tstrip-card rv d1">
+        <div class="tstrip-q">"</div>
+        <p class="tstrip-txt">Three sessions with Dr. Chen and my skin looks completely different. The laser treatment was painless and the results were visible within a week. Incredible work.</p>
+        <div class="tstrip-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="tstrip-auth"><div class="tstrip-av" style="background:linear-gradient(135deg,#9F67FF,#7C3AED)">J</div><div><div class="tstrip-name">John Martinez</div><div class="tstrip-svc">Dermatology Patient</div></div></div>
+      </div>
+      <div class="tstrip-card rv d2">
+        <div class="tstrip-q">"</div>
+        <p class="tstrip-txt">Dr. Wilson is the best dentist I've ever had. My implant looks completely natural and I had zero pain throughout the procedure. The whole team made me feel calm.</p>
+        <div class="tstrip-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="tstrip-auth"><div class="tstrip-av" style="background:linear-gradient(135deg,#00E676,#00B050)">S</div><div><div class="tstrip-name">Sophie Anderson</div><div class="tstrip-svc">Dental Care Patient</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="container">
+    <div class="section-hd rv">
+      <div class="slabel">Got Questions?</div>
+      <h2 class="stitle">Frequently Asked <span class="grad-text">Questions</span></h2>
+      <p class="ssub">Everything you need to know before your first visit — or your fiftieth.</p>
+    </div>
+    <div class="faq-grid" id="faqGrid">
+      <div class="faq-item rv"><div class="faq-q" onclick="toggleFaq(this)">Do I need a referral to see a specialist?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">No referral is needed. You can book directly with any of our specialists through the website, by phone, or in person. We recommend calling ahead for urgent appointments.</div></div></div>
+      <div class="faq-item rv d1"><div class="faq-q" onclick="toggleFaq(this)">Which insurance plans do you accept?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">We accept most major insurance plans including BlueCross, Aetna, Cigna, United Health, Humana, and Medicare. Contact us with your plan details for a quick verification.</div></div></div>
+      <div class="faq-item rv d2"><div class="faq-q" onclick="toggleFaq(this)">How do I prepare for a lab test?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Preparation varies by test type. For most blood panels, fasting for 8–12 hours beforehand is recommended. You'll receive full preparation instructions by email when you book.</div></div></div>
+      <div class="faq-item rv d3"><div class="faq-q" onclick="toggleFaq(this)">Can I consult a doctor online?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. Our telemedicine service is available for all departments. Book a video consultation and speak with your specialist from home — same quality, same doctors.</div></div></div>
+      <div class="faq-item rv"><div class="faq-q" onclick="toggleFaq(this)">How soon will I get my test results?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Most standard lab results are available the same day or within 24 hours. Imaging reports (CT, MRI) are typically ready within 48 hours. Results are sent securely to your patient portal.</div></div></div>
+      <div class="faq-item rv d1"><div class="faq-q" onclick="toggleFaq(this)">Is there a cancellation policy?<i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">We ask for at least 24 hours' notice to cancel or reschedule, so we can offer the slot to another patient. Cancellations under 24 hours may incur a small administrative fee.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="container">
+    <div class="cta-card rv">
+      <div class="slabel" style="justify-content:center">Take the First Step</div>
+      <h2 class="stitle">Ready to <span class="grad-text">Feel Better?</span></h2>
+      <p class="ssub" style="margin:0 auto">Book with any of our specialists today. Online, over the phone, or walk in — we're here for you.</p>
+      <div class="cta-acts">
+        <a href="appointment.html" class="btn btn-p btn-lg"><i class="fas fa-calendar-plus"></i> Book Appointment Now</a>
+        <div class="cta-ph"><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="logo" style="margin-bottom:14px"><div class="logo-ic"><i class="fas fa-heartbeat"></i></div><span>CityCare</span></div>
+        <p>Your trusted healthcare partner for premium medical services and compassionate care. Committed to excellence since 2012.</p>
+        <div class="ft-socs">
+          <a href="#" class="ft-soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/555123456" class="ft-soc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Quick Links</h5><div class="ft-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="doctors.html">Doctors</a><a href="appointment.html">Book Appointment</a><a href="contact.html">Contact</a></div></div>
+      <div class="ft-col"><h5>Our Services</h5><div class="ft-links"><a href="#">Dental Care</a><a href="#">Skin Care</a><a href="#">General Medicine</a><a href="#">Cardiology</a><a href="#">Eye Care</a><a href="#">Laboratory</a></div></div>
+      <div class="ft-col"><h5>Newsletter</h5><p style="font-size:13px;color:var(--t2);line-height:1.65">Health tips and clinic updates from our specialists.</p><div class="nform"><input type="email" class="ninp" placeholder="Your email" id="nemail"><button class="nbtn" onclick="doSub()"><i class="fas fa-arrow-right"></i></button></div></div>
+    </div>
+    <div class="ft-bot"><p>© 2025 CityCare Clinic. All Rights Reserved.</p><div class="ft-bot-lnks"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/555123456" class="wa-fab"><i class="fab fa-whatsapp"></i></a>
+<button class="stbtn" id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Hamburger
+const hburg=document.getElementById('hburg'),nl=document.getElementById('navLinks');
+hburg.addEventListener('click',()=>{
+  const o=nl.classList.toggle('open');
+  const [s0,s1,s2]=hburg.querySelectorAll('span');
+  s0.style.transform=o?'rotate(45deg) translate(5px,5px)':'';
+  s1.style.opacity=o?'0':'1';
+  s2.style.transform=o?'rotate(-45deg) translate(5px,-5px)':'';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))nl.classList.remove('open')});
+
+// Scroll top
+window.addEventListener('scroll',()=>document.getElementById('stbtn').classList.toggle('vis',scrollY>400));
+
+// Reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.1,rootMargin:'0px 0px -55px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// Filter tabs
+document.getElementById('filterTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.ftab');
+  if(!tab)return;
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const filter=tab.dataset.filter;
+  document.querySelectorAll('.svc-card').forEach(card=>{
+    const show=filter==='all'||card.dataset.cat===filter;
+    card.style.display=show?'flex':'none';
+    if(show){setTimeout(()=>{card.classList.add('vis')},10)}
+  });
+});
+
+// FAQ accordion
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// Newsletter
+function doSub(){
+  const inp=document.getElementById('nemail');
+  if(!inp.value.includes('@'))return;
+  inp.style.borderColor='rgba(0,230,118,.5)';inp.value='Subscribed! ✓';
+  setTimeout(()=>{inp.style.borderColor='';inp.value='';},3200);
+}
+</script>
+</body>
+</html>

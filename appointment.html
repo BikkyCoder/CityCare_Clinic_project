@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book Appointment — CityCare Clinic</title>
+<meta name="description" content="Book your appointment at CityCare Clinic — choose your specialist, pick a time, and confirm in under 2 minutes.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050D22;--bg2:#091228;--bg3:#0D1A36;
+  --card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);
+  --teal:#00D4FF;--purple:#9F67FF;--green:#00E676;--gold:#FFD700;--red:#FF5252;
+  --t:#fff;--t2:rgba(255,255,255,.72);--t3:rgba(255,255,255,.42);
+  --border:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,#00D4FF,#9F67FF);
+  --shadow:0 8px 40px rgba(0,0,0,.45);
+  --r:14px;--rl:22px;--rx:28px;
+  --ease:all .35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block}
+.container{max-width:1220px;margin:0 auto;padding:0 40px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:var(--ease);border:none;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s}
+.btn:hover::after{left:100%}
+.btn-p{background:var(--grad);color:#050D22;box-shadow:0 10px 28px rgba(0,212,255,.28)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,212,255,.42)}
+.btn-o{background:transparent;color:var(--t);border:1.5px solid rgba(255,255,255,.18)}
+.btn-o:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.btn-lg{padding:18px 44px;font-size:17px}
+.btn i{transition:transform .3s}.btn:hover i{transform:translateX(4px)}
+
+/* SECTION LABELS */
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.slabel::before{content:'';width:20px;height:2px;background:var(--teal);display:block}
+.stitle{font-family:'Sora',sans-serif;font-size:clamp(28px,3.8vw,50px);font-weight:800;line-height:1.13;margin-bottom:18px}
+.ssub{font-size:17px;color:var(--t2);line-height:1.75;max-width:600px}
+.section-hd{text-align:center;margin-bottom:68px}
+.section-hd .ssub{margin:0 auto}
+
+/* EMERGENCY BAR */
+.ebar{background:linear-gradient(90deg,rgba(255,82,82,.12),rgba(255,82,82,.06),rgba(255,82,82,.12));border-bottom:1px solid rgba(255,82,82,.18);padding:7px 0;text-align:center;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);position:sticky;top:0;z-index:1001}
+.pdot{display:inline-block;width:7px;height:7px;background:#FF5252;border-radius:50%;margin-right:8px;vertical-align:middle;animation:live 1.5s ease-in-out infinite}
+.ebar a{color:#FF5252;font-weight:700;margin-left:8px}
+@keyframes live{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.7)}50%{box-shadow:0 0 0 8px rgba(255,82,82,0)}}
+
+/* NAVBAR */
+.nav{background:rgba(5,13,34,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);height:70px;display:flex;align-items:center;position:sticky;top:36px;z-index:1000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:0 auto;padding:0 40px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:21px;font-weight:800}
+.logo-ic{width:36px;height:36px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#050D22}
+.logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-link{font-size:14px;font-weight:600;color:var(--t2);transition:color .3s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav-link:hover,.nav-link.active{color:var(--t)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hburg span{display:block;width:22px;height:2px;background:var(--t);border-radius:2px;transition:var(--ease)}
+
+/* PAGE HERO */
+.phero{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 40px 80px}
+.phero-bg{position:absolute;inset:0}
+.phero-img{width:100%;height:100%;object-fit:cover;opacity:.13}
+.phero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,34,.5) 0%,rgba(5,13,34,.95) 100%)}
+.phero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 0,black,transparent)}
+.phero-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.1),transparent 70%);top:0;left:50%;transform:translateX(-50%)}
+.phero-content{position:relative;z-index:10;text-align:center;max-width:780px}
+.breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--t3);margin-bottom:20px;font-weight:600;letter-spacing:.5px}
+.breadcrumb a{color:var(--teal)}
+.breadcrumb i{font-size:8px}
+.phero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,5.5vw,64px);font-weight:900;line-height:1.1;margin-bottom:18px}
+.phero p{font-size:18px;color:var(--t2);line-height:1.72;max-width:560px;margin:0 auto 36px}
+.phc-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.phc{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:7px 15px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+
+/* PROGRESS STEPPER */
+.stepper{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:56px;position:relative}
+.stepper::before{content:'';position:absolute;top:22px;left:50%;transform:translateX(-50%);width:56%;height:2px;background:var(--border);z-index:0}
+.step-node{display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;position:relative;min-width:130px}
+.step-node:not(:last-child)::after{content:'';position:absolute;top:22px;left:calc(50% + 22px);width:calc(100% - 44px);height:2px;background:var(--border);z-index:-1;transition:background .5s}
+.step-node.done:not(:last-child)::after,.step-node.active:not(:last-child)::after{background:var(--grad)}
+.sn-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:16px;font-weight:800;border:2px solid var(--border);background:var(--bg3);color:var(--t3);transition:var(--ease)}
+.step-node.done .sn-circle{background:var(--grad);border-color:transparent;color:#050D22}
+.step-node.active .sn-circle{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 6px rgba(0,212,255,.1)}
+.sn-lbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;text-align:center;transition:color .3s}
+.step-node.active .sn-lbl{color:var(--teal)}
+.step-node.done .sn-lbl{color:var(--t2)}
+
+/* MAIN BOOKING GRID */
+.book-sec{padding:80px 0 100px}
+.book-grid{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start}
+
+/* FORM CARD */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);overflow:hidden;position:relative}
+.form-card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:var(--grad);border-radius:0 0 3px 3px}
+.fc-head{padding:38px 44px 28px;border-bottom:1px solid var(--border)}
+.fc-head h2{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;margin-bottom:5px}
+.fc-head p{font-size:13px;color:var(--t2)}
+.fc-body{padding:32px 44px 44px}
+
+/* FORM STEPS */
+.fstep{display:none}
+.fstep.active{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fstep-title{font-size:15px;font-weight:800;margin-bottom:22px;display:flex;align-items:center;gap:9px;color:var(--t)}
+.fstep-title i{font-size:15px;color:var(--teal)}
+
+/* FORM FIELDS */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
+.ff{position:relative;margin-bottom:14px}
+.ff.full{grid-column:1/-1}
+.flbl{display:block;font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.finp{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--t);font-family:'Inter',sans-serif;transition:var(--ease);outline:none;-webkit-appearance:none}
+.finp::placeholder{color:var(--t3)}
+.finp:focus{border-color:rgba(0,212,255,.42);background:rgba(0,212,255,.04);box-shadow:0 0 0 4px rgba(0,212,255,.07)}
+.finp.err{border-color:rgba(255,82,82,.5);background:rgba(255,82,82,.04)}
+select.finp{cursor:pointer}
+select.finp option{background:var(--bg2)}
+textarea.finp{resize:vertical;min-height:110px;line-height:1.65}
+input[type="date"].finp{color-scheme:dark}
+.ferr{font-size:11px;color:var(--red);margin-top:4px;display:none}
+.ff.err .ferr{display:block}
+
+/* DOCTOR PICKER */
+.doc-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dp-opt{background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;gap:12px}
+.dp-opt:hover{border-color:rgba(0,212,255,.25);background:rgba(0,212,255,.04)}
+.dp-opt.sel{border-color:var(--teal);background:rgba(0,212,255,.08);box-shadow:0 0 0 3px rgba(0,212,255,.1)}
+.dp-photo{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;border:2px solid var(--border)}
+.dp-opt.sel .dp-photo{border-color:var(--teal)}
+.dp-nm{font-size:13px;font-weight:800;line-height:1.3}
+.dp-sp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-top:2px}
+
+/* TIME SLOTS */
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.slot{background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:9px;padding:9px 4px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;transition:var(--ease)}
+.slot:hover:not(.taken){border-color:rgba(0,212,255,.3);color:var(--teal);background:rgba(0,212,255,.05)}
+.slot.sel{background:var(--grad);border-color:transparent;color:#050D22;box-shadow:0 6px 18px rgba(0,212,255,.25)}
+.slot.taken{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.slot-legend{display:flex;gap:16px;font-size:11px;color:var(--t3);margin-bottom:18px}
+.slot-legend span{display:flex;align-items:center;gap:5px}
+.sl-dot{width:8px;height:8px;border-radius:50%}
+
+/* FORM NAV */
+.form-nav{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--border);margin-top:28px}
+.fn-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--t3);cursor:pointer;transition:var(--ease)}
+.fn-back:hover{color:var(--t)}
+.fn-back i{transition:transform .3s}.fn-back:hover i{transform:translateX(-4px)}
+.fn-next{padding:13px 32px;font-size:14px}
+.prog-txt{font-size:12px;color:var(--t3)}
+
+/* SUMMARY CARD (step 4) */
+.summary-card{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.14);border-radius:var(--r);padding:22px 24px;margin-bottom:22px}
+.sc-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.sc-rows{display:flex;flex-direction:column;gap:9px}
+.sc-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.05)}
+.sc-row:last-child{border-bottom:none;padding-bottom:0}
+.sc-key{color:var(--t3);font-weight:500}
+.sc-val{font-weight:700;text-align:right}
+.tc-row{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:14px}
+.tc-row input{width:15px;height:15px;margin-top:2px;accent-color:var(--teal);flex-shrink:0;cursor:pointer}
+
+/* SUCCESS STATE */
+.success-state{display:none;text-align:center;padding:32px 0 12px;animation:fadeUp .5s ease}
+.success-state.show{display:block}
+.succ-ic{width:80px;height:80px;background:linear-gradient(135deg,rgba(0,230,118,.15),rgba(0,230,118,.05));border:2px solid rgba(0,230,118,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--green);margin:0 auto 22px;animation:pop .5s cubic-bezier(.175,.885,.32,1.275) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.succ-title{font-family:'Sora',sans-serif;font-size:24px;font-weight:900;margin-bottom:10px;color:var(--green)}
+.succ-sub{font-size:14px;color:var(--t2);line-height:1.75;max-width:360px;margin:0 auto 26px}
+.succ-ref{display:inline-block;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.18);border-radius:50px;padding:7px 20px;font-size:12px;font-weight:800;color:var(--green);margin-bottom:26px;letter-spacing:.5px}
+
+/* RIGHT SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:20px}
+.sb-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rx);overflow:hidden;transition:var(--ease)}
+.sb-card:hover{border-color:rgba(0,212,255,.18);background:var(--card2)}
+
+/* Type selector */
+.type-card{padding:24px}
+.type-card h4{font-size:13px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.type-card h4 i{color:var(--teal)}
+.type-opts{display:flex;flex-direction:column;gap:9px}
+.topt{display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:var(--ease)}
+.topt:hover{border-color:rgba(0,212,255,.2);background:rgba(0,212,255,.04)}
+.topt.sel{border-color:var(--teal);background:rgba(0,212,255,.07)}
+.topt-ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.topt-nm{font-size:13px;font-weight:800}
+.topt-sub{font-size:11px;color:var(--t3)}
+.topt-chk{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);margin-left:auto;flex-shrink:0;transition:var(--ease);display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent}
+.topt.sel .topt-chk{background:var(--teal);border-color:var(--teal);color:#050D22}
+
+/* Info sidebar cards */
+.sbi-card{padding:22px 24px}
+.sbi-card h4{font-size:13px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sbi-card h4 i{font-size:14px}
+.sbi-rows{display:flex;flex-direction:column;gap:8px}
+.sbi-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--t2);padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.04)}
+.sbi-row:last-child{border-bottom:none;padding-bottom:0}
+.sbi-row i{font-size:12px;color:var(--teal);flex-shrink:0;width:14px;text-align:center}
+.sbi-num{font-weight:700}
+
+/* Trust strip */
+.trust-card{padding:20px 24px}
+.trust-card h4{font-size:12px;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:1px;color:var(--t3)}
+.trust-items{display:flex;flex-direction:column;gap:8px}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--t2)}
+.trust-item i{font-size:12px;color:var(--green)}
+
+/* PROCESS STRIP */
+.proc-strip{padding:80px 0;background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(159,103,255,.03));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.proc-grid::after{content:'';position:absolute;top:30px;left:12%;width:76%;height:1.5px;background:var(--grad);opacity:.2;z-index:0}
+.pstep{text-align:center;padding:0 16px;z-index:1;position:relative}
+.pnum{width:60px;height:60px;background:var(--bg3);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;transition:var(--ease)}
+.pnum-in{width:44px;height:44px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:17px;font-weight:900;color:#050D22}
+.pstep:hover .pnum{border-color:var(--teal);box-shadow:0 0 0 8px rgba(0,212,255,.07)}
+.pstep-ic{font-size:18px;color:var(--teal);margin-bottom:12px}
+.pstep h4{font-size:15px;font-weight:800;margin-bottom:7px}
+.pstep p{font-size:13px;color:var(--t2);line-height:1.65}
+
+/* INSURANCE STRIP */
+.ins-sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.ins-lbl{text-align:center;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:26px}
+.ins-logos{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.ilogo{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 22px;font-size:12px;font-weight:800;color:var(--t3);transition:var(--ease);letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.ilogo:hover{border-color:rgba(0,212,255,.28);color:var(--t);background:var(--card2)}
+
+/* CTA */
+.cta-sec{padding:88px 0}
+.cta-card{background:linear-gradient(135deg,rgba(0,212,255,.11),rgba(159,103,255,.08));border:1px solid rgba(0,212,255,.18);border-radius:var(--rx);padding:80px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,.07),transparent 70%)}
+.cta-card::after{content:'';position:absolute;top:-1px;left:10%;right:10%;height:2px;background:var(--grad)}
+.cta-card>*{position:relative;z-index:1}
+.cta-acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.cta-ph{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--teal)}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:72px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-brand p{font-size:13px;color:var(--t2);line-height:1.72;margin:14px 0 22px}
+.ft-socs{display:flex;gap:9px}
+.ft-soc{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--t2);transition:var(--ease)}
+.ft-soc:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.28);color:var(--teal);transform:translateY(-3px)}
+.ft-col h5{font-size:13px;font-weight:700;margin-bottom:18px}
+.ft-links{display:flex;flex-direction:column;gap:9px}
+.ft-links a{font-size:13px;color:var(--t2);transition:var(--ease)}
+.ft-links a:hover{color:var(--teal);padding-left:5px}
+.ninp{flex:1;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--t);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:var(--ease)}
+.ninp::placeholder{color:var(--t3)}
+.ninp:focus{border-color:rgba(0,212,255,.35)}
+.nform{display:flex;gap:7px;margin-top:14px}
+.nbtn{width:42px;height:42px;background:var(--grad);border:none;border-radius:9px;color:#050D22;font-size:15px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nbtn:hover{transform:translateY(-2px)}
+.ft-bot{border-top:1px solid var(--border);padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-bot p{font-size:12px;color:var(--t3)}
+.ft-bot-lnks{display:flex;gap:22px}
+.ft-bot-lnks a{font-size:12px;color:var(--t3);transition:color .3s}
+.ft-bot-lnks a:hover{color:var(--teal)}
+
+/* FLOATS */
+.wa-fab{position:fixed;bottom:30px;right:30px;width:58px;height:58px;background:linear-gradient(135deg,#25D366,#20BA58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 8px 28px rgba(37,211,102,.38);z-index:500;transition:var(--ease)}
+.wa-fab:hover{transform:scale(1.1) translateY(-4px)}
+.stbtn{position:fixed;bottom:100px;right:30px;width:42px;height:42px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--teal);z-index:500;cursor:pointer;transition:var(--ease);opacity:0;visibility:hidden}
+.stbtn.vis{opacity:1;visibility:visible}
+.stbtn:hover{background:rgba(0,212,255,.1);transform:translateY(-3px)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis,.rvl.vis,.rvr.vis{opacity:1;transform:translate(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+@media(max-width:1080px){
+  .book-grid{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:106px;left:0;right:0;background:rgba(5,13,34,.97);backdrop-filter:blur(22px);padding:18px 36px 36px;border-bottom:1px solid var(--border);z-index:999}
+  .nav-links.open .nav-link{padding:11px 0;border-bottom:1px solid var(--border);font-size:16px}
+  .hburg{display:flex}
+  .container{padding:0 20px}
+  .nav-in{padding:0 20px}
+  .fg{grid-template-columns:1fr}
+  .fc-body,.fc-head{padding-left:24px;padding-right:24px}
+  .sidebar{grid-template-columns:1fr}
+  .cta-card{padding:44px 22px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bot{flex-direction:column;text-align:center}
+  .doc-picker{grid-template-columns:1fr}
+  .slot-grid{grid-template-columns:repeat(3,1fr)}
+  .stepper{gap:0;overflow-x:auto;padding-bottom:8px}
+  .step-node{min-width:90px}
+  .sn-lbl{font-size:10px}
+  .proc-grid{grid-template-columns:repeat(2,1fr);gap:36px}
+  .proc-grid::after{display:none}
+  .phc-row{display:none}
+  .ins-logos{gap:10px}
+}
+@media(max-width:480px){
+  .slot-grid{grid-template-columns:repeat(2,1fr)}
+  .step-node{min-width:72px}
+  .proc-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <span class="pdot"></span><strong>24/7 Emergency Services Active</strong> — Immediate care:
+  <a href="tel:+15559876543">+1 (555) 987-6543</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-ic"><i class="fas fa-heartbeat"></i></div>
+      <span>CityCare</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+      <li><a href="appointment.html" class="nav-link active">Appointment</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="appointment.html" class="btn btn-p nav-cta"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    <div class="hburg" id="hburg"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero-bg">
+    <img src="images/gallery-4.jpg" alt="CityCare Appointment" class="phero-img">
+    <div class="phero-ov"></div><div class="phero-grid"></div><div class="phero-glow"></div>
+  </div>
+  <div class="phero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Book Appointment</span>
+    </div>
+    <h1>Book Your <span class="grad-text">Appointment</span></h1>
+    <p>Choose your specialist, pick your preferred time, and confirm in under 2 minutes. Same-day slots available.</p>
+    <div class="phc-row">
+      <div class="phc" style="color:var(--green);border-color:rgba(0,230,118,.2)"><i class="fas fa-check-circle"></i> Instant Confirmation</div>
+      <div class="phc" style="color:var(--teal);border-color:rgba(0,212,255,.2)"><i class="fas fa-calendar-day"></i> Same-Day Available</div>
+      <div class="phc" style="color:var(--purple);border-color:rgba(159,103,255,.2)"><i class="fas fa-video"></i> Telemedicine Option</div>
+      <div class="phc" style="color:var(--gold);border-color:rgba(255,215,0,.2)"><i class="fas fa-star"></i> 4.9 Rated Doctors</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="book-sec">
+  <div class="container">
+
+    <!-- STEPPER -->
+    <div class="stepper" id="stepper">
+      <div class="step-node active" id="sn1"><div class="sn-circle">1</div><div class="sn-lbl">Appointment Type</div></div>
+      <div class="step-node" id="sn2"><div class="sn-circle">2</div><div class="sn-lbl">Your Details</div></div>
+      <div class="step-node" id="sn3"><div class="sn-circle">3</div><div class="sn-lbl">Doctor & Schedule</div></div>
+      <div class="step-node" id="sn4"><div class="sn-circle">4</div><div class="sn-lbl">Review & Confirm</div></div>
+    </div>
+
+    <div class="book-grid">
+
+      <!-- FORM CARD -->
+      <div class="form-card rvl">
+        <div class="fc-head">
+          <h2 id="fcTitle">Choose Appointment Type</h2>
+          <p id="fcSub">Select how you'd like to meet your doctor and which service you need.</p>
+        </div>
+        <div class="fc-body">
+
+          <!-- STEP 1: Type & Service -->
+          <div class="fstep active" id="step1">
+            <div class="fstep-title"><i class="fas fa-stethoscope"></i> Select Service</div>
+            <div class="fg" style="margin-bottom:22px">
+              <div class="ff full">
+                <label class="flbl">Medical Department</label>
+                <select class="finp" id="svcSelect">
+                  <option value="">— Choose a service —</option>
+                  <option value="dental">Dental Care</option>
+                  <option value="skincare">Skin Care</option>
+                  <option value="general">General Physician</option>
+                  <option value="cardiology">Cardiology</option>
+                  <option value="eyecare">Eye Care</option>
+                  <option value="laboratory">Laboratory</option>
+                </select>
+              </div>
+            </div>
+            <div class="fstep-title"><i class="fas fa-video"></i> Visit Type</div>
+            <div class="type-opts">
+              <div class="topt sel" data-type="in-person">
+                <div class="topt-ic" style="background:rgba(0,212,255,.1);color:var(--teal)"><i class="fas fa-hospital-user"></i></div>
+                <div><div class="topt-nm">In-Person Visit</div><div class="topt-sub">At our clinic · 123 Medical Ave</div></div>
+                <div class="topt-chk"><i class="fas fa-check"></i></div>
+              </div>
+              <div class="topt" data-type="telemedicine">
+                <div class="topt-ic" style="background:rgba(159,103,255,.1);color:var(--purple)"><i class="fas fa-video"></i></div>
+                <div><div class="topt-nm">Telemedicine</div><div class="topt-sub">Secure video call · from anywhere</div></div>
+                <div class="topt-chk"><i class="fas fa-check"></i></div>
+              </div>
+              <div class="topt" data-type="home">
+                <div class="topt-ic" style="background:rgba(0,230,118,.1);color:var(--green)"><i class="fas fa-home"></i></div>
+                <div><div class="topt-nm">Home Visit</div><div class="topt-sub">Doctor visits you · eligibility required</div></div>
+                <div class="topt-chk"><i class="fas fa-check"></i></div>
+              </div>
+            </div>
+            <div class="form-nav">
+              <span></span>
+              <span class="prog-txt">Step 1 of 4</span>
+              <button class="btn btn-p fn-next" onclick="goStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Patient Details -->
+          <div class="fstep" id="step2">
+            <div class="fstep-title"><i class="fas fa-user"></i> Personal Information</div>
+            <div class="fg">
+              <div class="ff"><label class="flbl">First Name</label><input type="text" class="finp" id="fname" placeholder="John" required><div class="ferr">Required</div></div>
+              <div class="ff"><label class="flbl">Last Name</label><input type="text" class="finp" id="lname" placeholder="Doe" required><div class="ferr">Required</div></div>
+              <div class="ff"><label class="flbl">Email Address</label><input type="email" class="finp" id="femail" placeholder="john@email.com" required><div class="ferr">Valid email required</div></div>
+              <div class="ff"><label class="flbl">Phone Number</label><input type="tel" class="finp" id="fphone" placeholder="+1 (555) 000-0000"><div class="ferr">Required</div></div>
+              <div class="ff"><label class="flbl">Date of Birth</label><input type="date" class="finp" id="fdob"></div>
+              <div class="ff"><label class="flbl">Gender</label>
+                <select class="finp" id="fgender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+              </div>
+              <div class="ff full"><label class="flbl">Insurance Provider (Optional)</label><input type="text" class="finp" id="fins" placeholder="e.g. BlueCross, Aetna, Medicare…"></div>
+            </div>
+            <div class="form-nav">
+              <div class="fn-back" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</div>
+              <span class="prog-txt">Step 2 of 4</span>
+              <button class="btn btn-p fn-next" onclick="goStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Doctor & Schedule -->
+          <div class="fstep" id="step3">
+            <div class="fstep-title"><i class="fas fa-user-md"></i> Choose Your Doctor</div>
+            <div class="doc-picker" id="docPicker">
+              <div class="dp-opt sel" data-doc="Dr. Sarah Johnson" data-spec="Cardiologist">
+                <img src="images/doctor-1.jpg" alt="Dr. Sarah" class="dp-photo">
+                <div><div class="dp-nm">Dr. Sarah Johnson</div><div class="dp-sp" style="color:var(--red)">Cardiologist</div></div>
+              </div>
+              <div class="dp-opt" data-doc="Dr. Michael Chen" data-spec="Dermatologist">
+                <img src="images/doctor-2.jpg" alt="Dr. Michael" class="dp-photo">
+                <div><div class="dp-nm">Dr. Michael Chen</div><div class="dp-sp" style="color:var(--purple)">Dermatologist</div></div>
+              </div>
+              <div class="dp-opt" data-doc="Dr. Amelia Brown" data-spec="General Physician">
+                <img src="images/doctor-3.jpg" alt="Dr. Amelia" class="dp-photo">
+                <div><div class="dp-nm">Dr. Amelia Brown</div><div class="dp-sp" style="color:var(--green)">General Physician</div></div>
+              </div>
+              <div class="dp-opt" data-doc="Dr. James Wilson" data-spec="Dentist">
+                <img src="images/doctor-4.jpg" alt="Dr. James" class="dp-photo">
+                <div><div class="dp-nm">Dr. James Wilson</div><div class="dp-sp" style="color:var(--teal)">Dentist</div></div>
+              </div>
+            </div>
+
+            <div class="fstep-title" style="margin-top:22px"><i class="fas fa-calendar-alt"></i> Preferred Date</div>
+            <div class="fg" style="margin-bottom:20px">
+              <div class="ff full"><input type="date" class="finp" id="fdate" required></div>
+            </div>
+
+            <div class="fstep-title"><i class="fas fa-clock"></i> Available Time Slots</div>
+            <div class="slot-legend">
+              <span><span class="sl-dot" style="background:rgba(0,212,255,.5)"></span>Available</span>
+              <span><span class="sl-dot" style="background:var(--grad)"></span>Selected</span>
+              <span><span class="sl-dot" style="background:var(--border)"></span>Taken</span>
+            </div>
+            <div class="slot-grid" id="slotGrid">
+              <div class="slot" data-t="9:00 AM" onclick="selSlot(this)">9:00 AM</div>
+              <div class="slot taken" data-t="9:30 AM">9:30 AM</div>
+              <div class="slot" data-t="10:00 AM" onclick="selSlot(this)">10:00 AM</div>
+              <div class="slot taken" data-t="10:30 AM">10:30 AM</div>
+              <div class="slot" data-t="11:00 AM" onclick="selSlot(this)">11:00 AM</div>
+              <div class="slot" data-t="11:30 AM" onclick="selSlot(this)">11:30 AM</div>
+              <div class="slot taken" data-t="2:00 PM">2:00 PM</div>
+              <div class="slot" data-t="2:30 PM" onclick="selSlot(this)">2:30 PM</div>
+              <div class="slot" data-t="3:00 PM" onclick="selSlot(this)">3:00 PM</div>
+              <div class="slot taken" data-t="3:30 PM">3:30 PM</div>
+              <div class="slot" data-t="4:00 PM" onclick="selSlot(this)">4:00 PM</div>
+              <div class="slot" data-t="4:30 PM" onclick="selSlot(this)">4:30 PM</div>
+            </div>
+
+            <div class="ff" style="margin-top:20px">
+              <label class="flbl">Additional Notes / Medical History</label>
+              <textarea class="finp" id="fnotes" placeholder="Describe your symptoms or reason for visit…"></textarea>
+            </div>
+
+            <div class="form-nav">
+              <div class="fn-back" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</div>
+              <span class="prog-txt">Step 3 of 4</span>
+              <button class="btn btn-p fn-next" onclick="goStep(4)">Review <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review & Confirm -->
+          <div class="fstep" id="step4">
+            <div class="success-state" id="successState">
+              <div class="succ-ic"><i class="fas fa-check"></i></div>
+              <div class="succ-title">Appointment Confirmed!</div>
+              <p class="succ-sub">Your appointment has been booked successfully. You'll receive a confirmation email and SMS within the next 5 minutes.</p>
+              <div class="succ-ref" id="succRef">Ref: CC-2025-0001</div>
+              <a href="index.html" class="btn btn-p"><i class="fas fa-home"></i> Back to Home</a>
+            </div>
+            <div id="reviewBody">
+              <div class="fstep-title"><i class="fas fa-clipboard-check"></i> Review Your Appointment</div>
+              <div class="summary-card">
+                <div class="sc-title"><i class="fas fa-calendar-check"></i> Appointment Summary</div>
+                <div class="sc-rows">
+                  <div class="sc-row"><span class="sc-key">Service</span><span class="sc-val" id="rv-svc">—</span></div>
+                  <div class="sc-row"><span class="sc-key">Visit Type</span><span class="sc-val" id="rv-type">—</span></div>
+                  <div class="sc-row"><span class="sc-key">Doctor</span><span class="sc-val" id="rv-doc">—</span></div>
+                  <div class="sc-row"><span class="sc-key">Date & Time</span><span class="sc-val" id="rv-dt">—</span></div>
+                  <div class="sc-row"><span class="sc-key">Patient</span><span class="sc-val" id="rv-pt">—</span></div>
+                  <div class="sc-row"><span class="sc-key">Contact</span><span class="sc-val" id="rv-ct">—</span></div>
+                </div>
+              </div>
+              <div class="tc-row">
+                <input type="checkbox" id="tcChk" required>
+                <label for="tcChk">I confirm that the information provided is accurate and I agree to the <a href="#" style="color:var(--teal)">Terms & Conditions</a> and <a href="#" style="color:var(--teal)">Privacy Policy</a>.</label>
+              </div>
+              <div class="tc-row">
+                <input type="checkbox" id="remChk">
+                <label for="remChk">Send me appointment reminders via email and SMS.</label>
+              </div>
+              <div class="form-nav">
+                <div class="fn-back" onclick="goStep(3)"><i class="fas fa-arrow-left"></i> Back</div>
+                <span class="prog-txt">Step 4 of 4</span>
+                <button class="btn btn-p fn-next" id="confirmBtn" onclick="confirmBook()"><i class="fas fa-calendar-check"></i> Confirm Booking</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /fc-body -->
+      </div><!-- /form-card -->
+
+      <!-- SIDEBAR -->
+      <div class="sidebar rvr">
+
+        <!-- Type Selector shortcut -->
+        <div class="sb-card type-card">
+          <h4><i class="fas fa-info-circle"></i> Why Book Online?</h4>
+          <div class="trust-items">
+            <div class="trust-item"><i class="fas fa-bolt"></i> Instant confirmation — no waiting</div>
+            <div class="trust-item"><i class="fas fa-lock"></i> Secure & HIPAA compliant form</div>
+            <div class="trust-item"><i class="fas fa-bell"></i> Email & SMS reminders sent</div>
+            <div class="trust-item"><i class="fas fa-calendar-times"></i> Free cancellation 24hrs before</div>
+            <div class="trust-item"><i class="fas fa-credit-card"></i> Pay at clinic — no upfront fees</div>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="sb-card sbi-card">
+          <h4 style="color:var(--gold)"><i class="fas fa-clock" style="color:var(--gold)"></i> Opening Hours</h4>
+          <div class="sbi-rows">
+            <div class="sbi-row"><i class="fas fa-circle" style="color:var(--green);font-size:8px"></i><span>Mon – Fri &nbsp;<strong class="sbi-num">8:00 AM – 8:00 PM</strong></span></div>
+            <div class="sbi-row"><i class="fas fa-circle" style="color:var(--gold);font-size:8px"></i><span>Saturday &nbsp;<strong class="sbi-num">10:00 AM – 6:00 PM</strong></span></div>
+            <div class="sbi-row"><i class="fas fa-circle" style="color:var(--gold);font-size:8px"></i><span>Sunday &nbsp;<strong class="sbi-num">10:00 AM – 4:00 PM</strong></span></div>
+            <div class="sbi-row"><i class="fas fa-circle" style="color:var(--red);font-size:8px;animation:live 1.5s infinite"></i><span>Emergency &nbsp;<strong class="sbi-num" style="color:var(--red)">24 / 7</strong></span></div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="sb-card sbi-card">
+          <h4 style="color:var(--teal)"><i class="fas fa-headset" style="color:var(--teal)"></i> Need Help?</h4>
+          <div class="sbi-rows">
+            <div class="sbi-row"><i class="fas fa-phone-alt"></i><span><strong class="sbi-num">+1 (555) 123-4567</strong><br><span style="font-size:10px;color:var(--t3)">Main office line</span></span></div>
+            <div class="sbi-row"><i class="fas fa-ambulance" style="color:var(--red)"></i><span><strong class="sbi-num" style="color:var(--red)">+1 (555) 987-6543</strong><br><span style="font-size:10px;color:var(--t3)">Emergency 24/7</span></span></div>
+            <div class="sbi-row"><i class="fab fa-whatsapp" style="color:#25D366"></i><span><strong class="sbi-num">WhatsApp Chat</strong><br><span style="font-size:10px;color:var(--t3)">Instant support</span></span></div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="sb-card sbi-card">
+          <h4 style="color:var(--purple)"><i class="fas fa-map-marker-alt" style="color:var(--purple)"></i> Our Location</h4>
+          <div class="sbi-rows">
+            <div class="sbi-row"><i class="fas fa-building"></i><span>123 Medical Avenue<br>City Center, District 45000</span></div>
+            <div class="sbi-row"><i class="fas fa-parking"></i><span>Free parking available on-site</span></div>
+            <div class="sbi-row"><i class="fas fa-subway"></i><span>Metro stop: Medical Center (Line 2)</span></div>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div><!-- /book-grid -->
+  </div>
+</section>
+
+<!-- PROCESS STRIP -->
+<div class="proc-strip">
+  <div class="container">
+    <div class="section-hd rv" style="margin-bottom:52px">
+      <div class="slabel">How It Works</div>
+      <h2 class="stitle">Your Appointment <span class="grad-text">in 4 Steps</span></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="pstep rv"><div class="pnum"><div class="pnum-in">1</div></div><div class="pstep-ic"><i class="fas fa-clipboard-list"></i></div><h4>Fill the Form</h4><p>Select your service, visit type, and provide your personal details securely online.</p></div>
+      <div class="pstep rv d1"><div class="pnum"><div class="pnum-in">2</div></div><div class="pstep-ic"><i class="fas fa-envelope-open-text"></i></div><h4>Get Confirmation</h4><p>Receive instant confirmation and reminders via email and SMS before your visit.</p></div>
+      <div class="pstep rv d2"><div class="pnum"><div class="pnum-in">3</div></div><div class="pstep-ic"><i class="fas fa-hospital-user"></i></div><h4>Visit the Clinic</h4><p>Arrive 10 minutes early. Our team will have everything ready for a smooth check-in.</p></div>
+      <div class="pstep rv d3"><div class="pnum"><div class="pnum-in">4</div></div><div class="pstep-ic"><i class="fas fa-notes-medical"></i></div><h4>Receive Expert Care</h4><p>Consult your specialist and leave with a clear, personalised treatment plan.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- INSURANCE STRIP -->
+<section class="ins-sec">
+  <div class="container">
+    <div class="ins-lbl">Accepted Insurance Partners</div>
+    <div class="ins-logos">
+      <div class="ilogo">BlueCross</div><div class="ilogo">Aetna</div><div class="ilogo">Cigna</div>
+      <div class="ilogo">United Health</div><div class="ilogo">Humana</div><div class="ilogo">Medicare</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="container">
+    <div class="cta-card rv">
+      <div class="slabel" style="justify-content:center">Prefer to Call?</div>
+      <h2 class="stitle">Our Team is <span class="grad-text">Ready for You</span></h2>
+      <p class="ssub" style="margin:0 auto">Book by phone, WhatsApp, or walk in — we'll always find a slot for you as quickly as possible.</p>
+      <div class="cta-acts">
+        <a href="tel:+15551234567" class="btn btn-p btn-lg"><i class="fas fa-phone-alt"></i> Call +1 (555) 123-4567</a>
+        <a href="https://wa.me/555123456" class="btn btn-o btn-lg"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="logo" style="margin-bottom:14px"><div class="logo-ic"><i class="fas fa-heartbeat"></i></div><span>CityCare</span></div>
+        <p>Your trusted healthcare partner for premium medical services and compassionate care. Committed to excellence since 2012.</p>
+        <div class="ft-socs">
+          <a href="#" class="ft-soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/555123456" class="ft-soc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Quick Links</h5><div class="ft-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="doctors.html">Doctors</a><a href="appointment.html">Book Appointment</a><a href="contact.html">Contact</a></div></div>
+      <div class="ft-col"><h5>Our Services</h5><div class="ft-links"><a href="services.html">Dental Care</a><a href="services.html">Skin Care</a><a href="services.html">General Medicine</a><a href="services.html">Cardiology</a><a href="services.html">Eye Care</a><a href="services.html">Laboratory</a></div></div>
+      <div class="ft-col"><h5>Newsletter</h5><p style="font-size:13px;color:var(--t2);line-height:1.65">Health tips and updates from our team.</p><div class="nform"><input type="email" class="ninp" placeholder="Your email" id="nemail"><button class="nbtn" onclick="doSub()"><i class="fas fa-arrow-right"></i></button></div></div>
+    </div>
+    <div class="ft-bot"><p>© 2025 CityCare Clinic. All Rights Reserved.</p><div class="ft-bot-lnks"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/555123456" class="wa-fab"><i class="fab fa-whatsapp"></i></a>
+<button class="stbtn" id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Hamburger
+const hburg=document.getElementById('hburg'),nl=document.getElementById('navLinks');
+hburg.addEventListener('click',()=>{
+  const o=nl.classList.toggle('open');
+  const [s0,s1,s2]=hburg.querySelectorAll('span');
+  s0.style.transform=o?'rotate(45deg) translate(5px,5px)':'';
+  s1.style.opacity=o?'0':'1';
+  s2.style.transform=o?'rotate(-45deg) translate(5px,-5px)':'';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))nl.classList.remove('open')});
+
+// Scroll top
+window.addEventListener('scroll',()=>document.getElementById('stbtn').classList.toggle('vis',scrollY>400));
+
+// Reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.1,rootMargin:'0px 0px -55px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// State
+let curStep=1,selDoc='Dr. Sarah Johnson',selSlotTxt='',visitType='In-Person Visit';
+
+// Step navigation
+const stepTitles=['','Choose Appointment Type','Your Personal Details','Select Doctor & Schedule','Review & Confirm'];
+const stepSubs=['','Select your service and how you\'d like to meet your doctor.','Tell us a little about yourself so we can prepare for your visit.','Choose your preferred doctor and pick an available time slot.','Please review your details carefully before confirming.'];
+
+function goStep(n){
+  if(n===3&&!document.getElementById('svcSelect').value){
+    alert('Please select a service first.');return;
+  }
+  if(n===4){buildSummary()}
+  document.getElementById('step'+curStep).classList.remove('active');
+  document.getElementById('sn'+curStep).classList.remove('active');
+  document.getElementById('sn'+curStep).classList.add('done');
+  if(n<curStep){
+    for(let i=n;i<=curStep;i++){
+      document.getElementById('sn'+i).classList.remove('done','active');
+    }
+    document.getElementById('sn'+n).classList.add('active');
+  }
+  curStep=n;
+  document.getElementById('step'+curStep).classList.add('active');
+  document.getElementById('sn'+curStep).classList.add('active');
+  document.getElementById('fcTitle').textContent=stepTitles[curStep];
+  document.getElementById('fcSub').textContent=stepSubs[curStep];
+  document.querySelector('.form-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Visit type selection
+document.querySelectorAll('.topt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('.topt').forEach(o=>o.classList.remove('sel'));
+    opt.classList.add('sel');
+    visitType=opt.dataset.type==='in-person'?'In-Person Visit':opt.dataset.type==='telemedicine'?'Telemedicine':'Home Visit';
+  });
+});
+
+// Doctor picker
+document.getElementById('docPicker').addEventListener('click',e=>{
+  const opt=e.target.closest('.dp-opt');
+  if(!opt)return;
+  document.querySelectorAll('.dp-opt').forEach(o=>o.classList.remove('sel'));
+  opt.classList.add('sel');
+  selDoc=opt.dataset.doc;
+});
+
+// Time slot
+function selSlot(el){
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel');
+  selSlotTxt=el.dataset.t;
+}
+
+// Build summary
+function buildSummary(){
+  const svc=document.getElementById('svcSelect');
+  const svcTxt=svc.options[svc.selectedIndex]?.text||'—';
+  const fn=document.getElementById('fname').value;
+  const ln=document.getElementById('lname').value;
+  const em=document.getElementById('femail').value;
+  const ph=document.getElementById('fphone').value;
+  const dt=document.getElementById('fdate').value;
+  document.getElementById('rv-svc').textContent=svcTxt;
+  document.getElementById('rv-type').textContent=visitType;
+  document.getElementById('rv-doc').textContent=selDoc;
+  document.getElementById('rv-dt').textContent=(dt?new Date(dt).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'-')+' at '+(selSlotTxt||'No slot selected');
+  document.getElementById('rv-pt').textContent=(fn+' '+ln).trim()||'—';
+  document.getElementById('rv-ct').textContent=em+(ph?' · '+ph:'');
+}
+
+// Confirm booking
+function confirmBook(){
+  const tc=document.getElementById('tcChk');
+  if(!tc.checked){alert('Please agree to the Terms & Conditions.');return;}
+  if(!selSlotTxt){alert('Please select a time slot in Step 3.');return;}
+  const btn=document.getElementById('confirmBtn');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Confirming…';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('reviewBody').style.display='none';
+    const ss=document.getElementById('successState');
+    ss.classList.add('show');
+    const ref='CC-2025-'+String(Math.floor(Math.random()*9000)+1000);
+    document.getElementById('succRef').textContent='Ref: '+ref;
+    // Mark all steps done
+    for(let i=1;i<=4;i++){
+      document.getElementById('sn'+i).classList.add('done');
+      document.getElementById('sn'+i).classList.remove('active');
+    }
+  },2000);
+}
+
+// Set min date on date input
+(()=>{const d=new Date(),s=d.toISOString().split('T')[0];document.getElementById('fdate').min=s;})();
+
+// Newsletter
+function doSub(){
+  const inp=document.getElementById('nemail');
+  if(!inp.value.includes('@'))return;
+  inp.style.borderColor='rgba(0,230,118,.5)';inp.value='Subscribed! ✓';
+  setTimeout(()=>{inp.style.borderColor='';inp.value='';},3200);
+}
+</script>
+</body>
+</html>
